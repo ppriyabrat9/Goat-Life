@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOAT Life · Grow the D2C storefront · teardown by Preetam Priyabrat</title>
+<meta name="description" content="A D2C proof of work for GOAT Life: storefront audit from homepage to checkout with redesigns, all 23 live Meta ads tagged, a 90-day plan and retention ideas.">
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#100E0B;--ink2:#1B1814;--ink3:#26221C;--line-d:#37312a;
+  --cream:#FFF8EC;--paper:#F6EDDD;--line:#E8DDCA;--mut:#6B6458;
+  --yel:#FFB92C;--org:#F26A2E;--red:#E03641;--teal:#2FA79F;--blue:#2D479E;--purp:#5B3FA8;--pink:#F3A39B;--brown:#6B3F26;--mint:#7CC7B2;
+  --r:20px;--disp:'Unbounded',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,.disp{font-family:var(--disp);letter-spacing:-.02em;line-height:1.08}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+.num{font-variant-numeric:tabular-nums}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--yel),var(--org),var(--red));z-index:100}
+nav{position:sticky;top:0;z-index:90;background:rgba(16,14,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:62px}
+nav .logo{height:30px;width:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;text-decoration:none;color:#e9e3d8;font-weight:700;font-size:14px;padding:8px 13px;border-radius:99px;white-space:nowrap;transition:.25s}
+nav a b{color:var(--yel);font-family:var(--disp);font-size:11px;margin-right:5px}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.on{background:var(--yel);color:var(--ink)}nav a.on b{color:var(--ink)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+/* HERO */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:56px 0 34px}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.gl1{width:620px;height:620px;background:radial-gradient(circle,var(--org),transparent 65%);right:-120px;top:-160px}
+.gl2{width:520px;height:520px;background:radial-gradient(circle,var(--purp),transparent 65%);left:-200px;bottom:-240px;opacity:.5}
+.gl3{width:360px;height:360px;background:radial-gradient(circle,var(--yel),transparent 65%);right:28%;bottom:-200px;opacity:.35}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:8px 15px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--yel);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,185,44,.7)}80%,100%{box-shadow:0 0 0 12px rgba(255,185,44,0)}}
+.hero h1{font-size:clamp(36px,5.2vw,70px);font-weight:800;margin:22px 0 18px}
+.hero h1 .hl{background:linear-gradient(92deg,var(--yel),var(--org) 60%,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#e2dbcf;max-width:640px}
+.lead b{color:#fff}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;padding:14px 22px;border-radius:99px;transition:transform .25s}
+.btn.y{background:var(--yel);color:var(--ink);box-shadow:0 10px 30px -8px rgba(255,185,44,.6)}
+.btn.o{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.btn:hover{transform:translateY(-3px)}
+.stage{position:relative;height:560px}
+.phone{position:absolute;left:50%;top:20px;width:292px;background:#fff;color:var(--ink);border-radius:38px;border:9px solid #0a0908;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;z-index:3;animation:float 7s ease-in-out infinite;transform:translateX(-50%)}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-12px)}}
+.notch{width:96px;height:22px;background:#0a0908;border-radius:0 0 14px 14px;margin:0 auto}
+.ph-h{padding:10px 16px 6px;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.ph-t{padding:0 16px;font-family:var(--disp);font-size:17px;font-weight:800;line-height:1.15}
+.ph-prod{display:flex;align-items:center;gap:10px;margin:12px 16px;background:var(--paper);border-radius:16px;padding:8px}
+.ph-prod img{width:50px}
+.ph-prod b{font-size:13px;display:block}
+.ph-prod span{font-size:11.5px;color:var(--mut)}
+.row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid #f0ebe2;font-size:13px}
+.row .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;font-family:var(--disp)}
+.row b{font-size:14px;display:block}
+.row small{font-size:11px;color:var(--mut)}
+.row .p{font-family:var(--disp);font-weight:800;font-size:15px}
+.row.me{background:#fff1ef}
+.row.me .p{color:var(--red)}
+.ph-foot{padding:12px 16px 16px;font-size:12px;color:var(--mut);background:#faf6ef;font-weight:600}
+.toast{position:absolute;z-index:4;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 18px 40px -10px rgba(0,0,0,.55);font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;animation:bob 6s ease-in-out infinite}
+.toast i{font-style:normal;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;color:#fff;font-weight:900;flex:none}
+.toast small{display:block;font-weight:600;color:var(--mut);font-size:11px}
+.t1{left:-12px;top:0}.t2{right:-12px;bottom:56px;animation-delay:-2s}.t3{left:-8px;bottom:0;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fp{position:absolute;z-index:1;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
+.fp1{width:150px;left:-14px;top:150px;animation:spin1 9s ease-in-out infinite}
+.fp2{width:150px;right:-20px;top:40px;animation:spin2 8s ease-in-out infinite}
+.fp3{width:140px;right:10px;bottom:-10px;animation:spin1 10s ease-in-out infinite reverse}
+@keyframes spin1{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-16px)}}
+@keyframes spin2{0%,100%{transform:rotate(12deg) translateY(0)}50%{transform:rotate(6deg) translateY(-14px)}}
+.kpis{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:30px}
+.kpi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;transition:transform .3s,background .3s}
+.kpi:hover{transform:translateY(-4px);background:rgba(255,255,255,.09)}
+.kpi b{display:block;font-family:var(--disp);font-size:clamp(24px,2.3vw,32px);font-weight:800;color:var(--yel);line-height:1}
+.kpi>span{display:block;font-size:13.5px;color:#d8d1c4;margin-top:8px;line-height:1.35}
+.marq{background:var(--yel);overflow:hidden;border-block:2px solid var(--ink);padding:12px 0}
+.marq .tr{display:flex;gap:14px;width:max-content;animation:marq 40s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.mq{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:6px 18px 6px 6px;font-family:var(--disp);font-weight:700;font-size:14px;white-space:nowrap}
+.mq img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.mq.alt{background:#fff;color:var(--ink);padding:6px 18px}
+/* sections */
+section{padding:78px 0 30px;position:relative}
+.eb{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--org)}
+.eb b{font-family:var(--disp);background:var(--ink);color:var(--yel);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;letter-spacing:0}
+h2{font-size:clamp(30px,3.7vw,50px);font-weight:800;margin:14px 0 14px;max-width:1040px}
+h2 em{font-style:normal;color:var(--org)}
+.lede{font-size:18.5px;color:var(--mut);max-width:800px;margin-bottom:28px}
+.squig{width:130px;height:12px;stroke:var(--yel);fill:none;stroke-width:4;stroke-linecap:round}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;height:fit-content;text-align:center}
+.hi{background:var(--red);color:#fff}.md{background:var(--yel);color:var(--ink)}.lo{background:#e9e2d4;color:#3b362e}
+/* brief */
+.brief{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;align-items:start}
+.jd{background:var(--ink);color:#fff;border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
+.jd:after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,44,.35),transparent 70%)}
+.jd .q{font-family:var(--disp);font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.4;margin:14px 0 20px}
+.jd .q mark{background:none;color:var(--yel)}
+.jd .pick{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;font-size:16px;color:#e6dfd3;position:relative;z-index:1}
+.jd .pick b{color:var(--yel)}
+.jd .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;position:relative;z-index:1}
+.jd .pts div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px;font-size:13.5px;color:#dcd4c6}
+.jd .pts b{display:block;font-family:var(--disp);color:#fff;font-size:13px;margin-bottom:2px}
+.trf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.trf div{background:var(--paper);border-radius:14px;padding:12px}
+.trf b{font-family:var(--disp);font-size:24px;font-weight:800;display:block;line-height:1}
+.trf div>span{font-size:13px;color:var(--mut);display:block}
+.hbar{display:grid;grid-template-columns:130px 1fr 56px;gap:10px;align-items:center;font-size:14px;font-weight:600;margin:7px 0}
+.hbar .t{height:14px;background:#efe7d8;border-radius:99px;overflow:hidden}
+.hbar .t i{display:block;height:100%;width:0;border-radius:99px;background:var(--ink);transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.hbar b{text-align:right;font-family:var(--disp);font-size:14px}
+.hbar.hot .t i{background:linear-gradient(90deg,var(--org),var(--red))}
+.hbar.z .t i{background:var(--red)}
+.flags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.flagc{background:#fff4e6;border:1px solid #ffd9a3;border-radius:14px;padding:12px;font-size:14px;line-height:1.4}
+.flagc b{font-family:var(--disp);font-size:22px;display:block;color:var(--org);margin-bottom:4px}
+.proofs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.pf{border:1px solid var(--line);background:#fff;border-radius:12px;padding:5px;cursor:zoom-in;transition:transform .25s}
+.pf:hover{transform:translateY(-3px) rotate(-1deg)}
+.pf img{height:64px;width:100%;object-fit:cover;object-position:top;border-radius:8px}
+.pf span{display:block;font-size:11px;font-weight:700;color:var(--mut);padding:4px 2px 1px;line-height:1.2}
+.ptag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.ptag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.leak{border-radius:var(--r);padding:22px;color:#fff;position:relative;overflow:hidden;min-height:240px;transition:transform .35s}
+.leak:hover{transform:translateY(-5px) rotate(-.4deg)}
+.leak .n{font-family:var(--disp);font-size:12px;font-weight:800;opacity:.85;letter-spacing:.04em}
+.leak .big{font-family:var(--disp);font-size:clamp(24px,2.4vw,36px);font-weight:900;margin:14px 0 10px;line-height:1;position:relative;z-index:2}
+.leak p{font-size:16px;opacity:.95;max-width:72%;position:relative;z-index:2}
+.leak img{position:absolute;right:-16px;bottom:-30px;width:118px;transform:rotate(14deg);filter:drop-shadow(0 12px 16px rgba(0,0,0,.35));transition:transform .5s}
+.leak:hover img{transform:rotate(4deg) translateY(-8px)}
+.l1{background:linear-gradient(140deg,#F26A2E,#E03641)}.l2{background:linear-gradient(140deg,#2D479E,#5B3FA8)}.l3{background:linear-gradient(140deg,#7a4a2c,#2a1a10)}
+.thesis{margin-top:20px;background:var(--ink);color:#fff;border-radius:var(--r);padding:24px 28px;font-family:var(--disp);font-size:clamp(17px,1.6vw,22px);font-weight:600;line-height:1.4}
+.thesis em{font-style:normal;color:var(--yel)}
+/* prices */
+.ins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.insc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.insc>b{font-family:var(--disp);font-size:34px;font-weight:900;display:block;line-height:1;color:var(--red)}
+.insc>span{font-size:15px;display:block;margin-top:10px;line-height:1.4}
+.insc:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:rgba(224,54,65,.08)}
+.insc.g>b{color:var(--teal)}.insc.g:after{background:rgba(47,167,159,.1)}
+.pgrid{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+.pgrid table{width:100%;border-collapse:collapse;min-width:1060px}
+.pgrid th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--mut);padding:14px 8px;text-align:center;border-bottom:1px solid var(--line);background:#fffaf2}
+.pgrid th:first-child{text-align:left;padding-left:18px}
+.pgrid th.site{color:var(--ink);background:#fff1cf}
+.pgrid td{padding:8px 6px;text-align:center;border-bottom:1px solid #f2ebde}
+.pgrid tr:hover td{background:#fffcf6}
+.pgrid td.fl{text-align:left;padding-left:14px;font-weight:800;font-size:15px;white-space:nowrap}
+.pgrid td.fl div{display:flex;align-items:center;gap:10px}
+.pgrid td.fl img{width:34px;height:46px;object-fit:contain}
+.pgrid td.fl small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
+.cell{display:inline-block;min-width:78px;border-radius:10px;padding:6px;font-family:var(--disp);font-weight:700;font-size:15px;line-height:1.1}
+.cell small{display:block;font-family:var(--body);font-weight:600;font-size:10.5px;opacity:.75;margin-top:2px}
+.c-site{background:#fff1cf}
+.c-site.best{background:var(--teal);color:#fff}
+.c-cheap{background:#ffe0dc;color:#b0222c}
+.c-dear{background:#e3f4ee;color:#1f6f5c}
+.c-out{background:#efebe3;color:#9a917f}.c-na{color:#c8bfae;font-family:var(--body);font-weight:600;font-size:12.5px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin:12px 2px 0;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;cursor:zoom-in;transition:transform .3s,box-shadow .3s}
+.shot:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.shot img{border-radius:11px;width:100%;height:150px;object-fit:cover;object-position:top}
+.shot figcaption{font-size:13px;font-weight:600;padding:8px 4px 3px;line-height:1.35}
+.shot figcaption b{display:block;font-family:var(--disp);font-size:13px;margin-bottom:2px}
+/* redo block */
+.redo{margin-top:30px;background:var(--ink);color:#fff;border-radius:26px;padding:30px;position:relative;overflow:hidden}
+.redo:before{content:"";position:absolute;width:440px;height:440px;right:-140px;top:-170px;border-radius:50%;background:radial-gradient(circle,rgba(242,106,46,.45),transparent 70%);pointer-events:none}
+.redo h3{font-size:clamp(22px,2.3vw,30px);font-weight:800;position:relative;max-width:900px}
+.redo h3 em{font-style:normal;color:var(--yel)}
+.rtag{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:12px;position:relative}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px;margin:16px 0 6px;position:relative}
+.seg button{border:0;background:none;color:#ddd;font-family:var(--body);font-weight:800;font-size:14px;padding:9px 18px;border-radius:99px;cursor:pointer;transition:.25s}
+.seg button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+.lad{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;height:320px;margin-top:30px;border-bottom:1px solid rgba(255,255,255,.18)}
+.step{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.step .b{width:100%;height:0;border-radius:14px 14px 4px 4px;transition:height 1s cubic-bezier(.2,.7,.2,1);display:flex;justify-content:center;padding-top:10px}
+.step .b span{font-family:var(--disp);font-weight:800;font-size:clamp(14px,1.6vw,21px);color:var(--ink)}
+.step.app .b{background:repeating-linear-gradient(135deg,#3a3630,#3a3630 8px,#2e2a25 8px,#2e2a25 16px)}
+.step.app .b span{color:#fff}
+.step.site .b{background:linear-gradient(180deg,var(--yel),#f59b1e)}
+.step.plan .b{background:linear-gradient(180deg,#5ad8cd,var(--teal))}
+.step.nad .b{background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.3)}
+.step.nad .b span{color:#bbb;font-size:12px}
+.labs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:10px;position:relative}
+.labs div{text-align:center;font-size:14px;font-weight:800;line-height:1.25}
+.labs small{display:block;color:#b9b1a3;font-weight:600;font-size:12px}
+.appline{position:absolute;left:0;right:0;border-top:2px dashed var(--red);z-index:2;bottom:0;transition:bottom 1s}
+.appline span{position:absolute;right:0;top:-28px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;position:relative}
+.rule{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;font-size:15px;color:#e5ded2}
+.rule b{display:block;color:var(--yel);font-family:var(--disp);font-size:15px;margin-bottom:6px}
+.fine{font-size:13.5px;color:#b9b1a3;margin-top:16px;position:relative;max-width:1040px}
+/* audit */
+.ab{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;margin-bottom:22px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;overflow:hidden}
+.ab-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ab-h .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--disp);font-weight:900;color:#fff;font-size:18px;flex:none}
+.ab h3{font-size:clamp(21px,2vw,27px);font-weight:800}
+.ab .sub{color:var(--mut);font-size:15.5px;margin-bottom:10px}
+.fd{list-style:none}
+.fd li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:13px 0;border-top:1px dashed var(--line);font-size:15.5px;line-height:1.45}
+.fd li:first-child{border-top:0}
+.fd li b{display:block;font-size:16.5px;margin-bottom:2px}
+.fd .fix{display:block;color:var(--teal);font-weight:700;font-size:14.5px;margin-top:4px}
+.fd .fix:before{content:"Fix → ";color:var(--ink);font-weight:800}
+.view{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;min-height:560px;position:relative;overflow:hidden}
+.view:before{content:"";position:absolute;width:300px;height:300px;right:-100px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,44,.35),transparent 70%)}
+.view .seg{background:#fff;border-color:var(--line);margin:0 0 14px;align-self:flex-start;z-index:1}
+.view .seg button{color:var(--mut)}
+.view .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pane{display:none;flex:1;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.pane.on{display:flex;animation:pop .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+.frame{width:220px;border-radius:28px;border:7px solid #111;overflow:hidden;background:#fff;box-shadow:0 22px 40px -20px rgba(0,0,0,.5);cursor:zoom-in;position:relative}
+.frame img{width:100%}
+.frame figcaption{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(16,14,11,.9);color:#fff;font-size:12px;font-weight:700;padding:7px 9px;border-radius:10px;line-height:1.3}
+.frame.wide{width:min(460px,100%);border-radius:16px;border-width:5px}
+.frame.wide figcaption{position:static;border-radius:0}
+.mp{width:280px;background:#fff;border-radius:32px;border:8px solid #111;overflow:hidden;box-shadow:0 22px 44px -20px rgba(0,0,0,.5);font-size:12.5px}
+.mp .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #eee}
+.mp .bar img{height:22px}
+.mp .bar i{font-style:normal;font-size:14px}
+.mp .bd{padding:12px}
+.mh{font-family:var(--disp);font-weight:800;font-size:17px;line-height:1.15}
+.ms{font-size:11.5px;color:var(--mut);margin:4px 0 8px}
+.door{display:grid;grid-template-columns:50px 1fr auto;gap:8px;align-items:center;border:1.5px solid #ebe5da;border-radius:14px;padding:8px;margin-top:8px;position:relative}
+.door img{width:50px;height:60px;object-fit:contain}
+.door.pop{border-color:var(--ink);background:#fff7e3}
+.door .bdg{position:absolute;top:-9px;right:10px;background:var(--red);color:#fff;font-size:9.5px;font-weight:800;border-radius:99px;padding:2px 8px}
+.door b{font-size:13px;display:block}
+.door span{font-size:11px;color:var(--mut);line-height:1.25;display:block}
+.door .pr{text-align:right;font-family:var(--disp);font-weight:800;font-size:14px}
+.door .pr small{display:block;font-family:var(--body);font-weight:600;font-size:10px;color:var(--mut)}
+.mcta{background:var(--yel);border-radius:12px;text-align:center;font-weight:800;padding:11px;margin-top:10px;font-size:13px}
+.mcta.k{background:var(--ink);color:#fff}
+.hero-m{background:linear-gradient(140deg,#1b1814,#3a2416);color:#fff;border-radius:14px;padding:12px;position:relative;overflow:hidden;min-height:112px}
+.hero-m img{position:absolute;right:-6px;bottom:-16px;width:82px;transform:rotate(10deg)}
+.hero-m .mh{font-size:16px;max-width:170px}
+.hero-m .ms{color:#ddd;max-width:150px}
+.opt{border:1.5px solid #e2dbcf;border-radius:12px;padding:9px;margin-top:8px}
+.opt.sel{border-color:var(--ink);background:#fff7e3}
+.opt .r{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12.5px}
+.opt .s{font-size:10.5px;color:var(--mut);margin-top:3px}
+.sv{background:var(--red);color:#fff;font-size:9.5px;font-weight:800;border-radius:99px;padding:2px 7px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.pl div{border:1.5px solid #e2dbcf;border-radius:10px;padding:7px;text-align:center;font-size:10.5px;line-height:1.3}
+.pl div.sel{border-color:var(--ink);background:var(--yel);font-weight:800}
+.pl b{display:block;font-size:13px;font-family:var(--disp)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:10px;font-weight:800;background:#f3eee5;border-radius:99px;padding:3px 8px}
+.chip.t{background:var(--teal);color:#fff}
+.perk{font-size:10.5px;line-height:1.6;margin-top:7px;color:#333}
+.prog{height:9px;background:#eee;border-radius:99px;position:relative;margin:22px 0 6px}
+.prog i{position:absolute;inset:0 auto 0 0;width:64%;background:linear-gradient(90deg,var(--teal),#5ad8cd);border-radius:99px}
+.prog span{position:absolute;top:-17px;font-size:9.5px;font-weight:800;transform:translateX(-50%);white-space:nowrap}
+.flv{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+.flv div{border:1px solid #eee;border-radius:9px;padding:4px 2px;text-align:center;font-size:9px;font-weight:800;position:relative}
+.flv img{height:48px;width:100%;margin:0 auto;object-fit:contain}
+.flv em{position:absolute;top:2px;left:2px;font-style:normal;background:var(--teal);color:#fff;font-size:7.5px;border-radius:99px;padding:0 4px;z-index:1}
+.flv em.b{background:var(--blue)}
+.flv .q{display:block;margin-top:2px;background:var(--yel);border-radius:99px}
+.tot{display:flex;justify-content:space-between;margin-top:10px;background:var(--ink);color:#fff;border-radius:11px;padding:9px 10px;font-weight:800;font-size:11.5px}
+.pcard{border:1.5px solid #e2dbcf;border-radius:14px;padding:10px;margin-top:8px;position:relative}
+.pcard.sel{border-color:var(--ink);background:#fff7e3}
+.pcard .pr{position:absolute;right:10px;top:10px;font-family:var(--disp);font-weight:800;font-size:15px;text-align:right}
+.pcard .pr small{display:block;font-family:var(--body);font-size:10px;color:var(--mut);font-weight:600}
+.pcard b{font-size:13.5px}
+.pcard p{font-size:11px;color:var(--mut);max-width:150px}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.ctrl div{background:#f3eee5;border-radius:9px;padding:7px 3px;text-align:center;font-size:10px;font-weight:800}
+.ig{width:300px;background:#000;color:#fff;border-radius:22px;padding:16px;box-shadow:0 22px 44px -20px rgba(0,0,0,.5);font-size:12.5px}
+.ig .top{display:flex;gap:12px;align-items:center}
+.ig .av{width:62px;height:62px;border-radius:50%;background:#000;border:2px solid #444;display:grid;place-items:center;flex:none}
+.ig .av img{width:46px}
+.ig .st{display:flex;gap:14px;font-size:12px;margin-top:3px}
+.ig .st b{display:block;font-size:14px}
+.ig .bio{margin-top:10px;line-height:1.55}
+.ig .bio a{color:#c8e4ff}
+.ig .bio .fix{background:rgba(255,185,44,.25);border-radius:4px;padding:0 3px}
+.ig .hl{display:flex;gap:12px;margin-top:12px}
+.ig .hl div{text-align:center;font-size:10px}
+.ig .hl i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid #444;font-style:normal;font-size:12px;font-weight:800;margin-bottom:3px}
+.ig .hl .new i{border-color:var(--yel);color:var(--yel)}
+.rr{width:280px;background:#fff;border-radius:18px;padding:14px;border:1px solid var(--line);box-shadow:0 18px 36px -20px rgba(0,0,0,.4)}
+.rr .big{font-family:var(--disp);font-size:30px;font-weight:800}
+.rr .stars{color:#f5a300;font-size:16px}
+.rr .bars div{display:grid;grid-template-columns:20px 1fr 30px;gap:6px;align-items:center;font-size:11px;margin:3px 0}
+.rr .bars i{height:7px;background:#f0e9dc;border-radius:99px;overflow:hidden;display:block}
+.rr .bars i u{display:block;height:100%;background:#f5a300}
+.note{font-size:13.5px;color:var(--mut);margin-top:-6px}
+/* ads */
+.dark{background:var(--ink);color:#fff;margin-top:40px;overflow:hidden}
+.dark .lede{color:#cfc7b9}
+.dark h2 em{color:var(--yel)}
+.dark .eb{color:var(--yel)}
+.dark .eb b{background:var(--yel);color:var(--ink)}
+.dcard{background:var(--ink2);border:1px solid var(--line-d);border-radius:var(--r);padding:22px}
+.dcard h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.adk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.adk div{background:var(--ink2);border:1px solid var(--line-d);border-radius:18px;padding:18px}
+.adk b{font-family:var(--disp);font-size:clamp(26px,2.6vw,36px);font-weight:900;color:var(--yel);display:block;line-height:1}
+.adk span{font-size:14.5px;color:#d5cdbf;display:block;margin-top:8px}
+.dark .hbar{grid-template-columns:200px 1fr 36px;font-size:14.5px}
+.dark .hbar .t{background:#2d2924}
+.dark .hbar .t i{background:var(--yel)}
+.dark .hbar.z .t i{background:var(--red)}
+.dark .hbar.z{color:#ff8a92}
+.wd{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px}
+.wd div{border-radius:16px;padding:16px;font-size:14.5px;line-height:1.45}
+.wd .w{background:rgba(47,167,159,.14);border:1px solid rgba(47,167,159,.4)}
+.wd .x{background:rgba(224,54,65,.13);border:1px solid rgba(224,54,65,.45)}
+.wd b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.wd .w b{color:#5fd4c9}.wd .x b{color:#ff7f87}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.filters button{background:var(--ink2);border:1px solid var(--line-d);color:#e9e2d6;font-family:var(--body);font-weight:700;font-size:14px;padding:9px 15px;border-radius:99px;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:#6a6156}
+.filters button[aria-pressed=true]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.filters button.iss[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.car{position:relative}
+.adrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.adc{flex:0 0 232px;scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;animation:pop .45s both}
+.adc:hover{transform:translateY(-6px);box-shadow:0 20px 40px -16px rgba(255,185,44,.45)}
+.adimg{position:relative;height:300px;background:#f2ece2;overflow:hidden}
+.adimg img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.adc:hover .adimg img{transform:scale(1.05)}
+.adimg .ty{position:absolute;left:8px;top:8px;background:rgba(16,14,11,.85);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+.adimg .ty.v:before{content:"▶ "}
+.adimg .rk{position:absolute;right:8px;top:8px;background:var(--yel);color:var(--ink);font-family:var(--disp);font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+.adimg .is{position:absolute;left:8px;bottom:8px;right:8px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:7px 9px;border-radius:10px;line-height:1.3}
+.adb{padding:12px 13px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.adb h4{font-family:var(--body);font-size:15px;font-weight:800;line-height:1.25;letter-spacing:0}
+.adb .tg{display:flex;gap:5px;flex-wrap:wrap}
+.adb .tg span{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#f2ece2}
+.adb .tg span.pr{background:#fff1cf}
+.adb .tg span.an{background:#e3f4ee;color:#1f6f5c}
+.adb small{font-size:11.5px;color:var(--mut);margin-top:auto}
+.arr{position:absolute;top:130px;width:46px;height:46px;border-radius:50%;border:0;background:var(--yel);color:var(--ink);font-size:22px;font-weight:900;cursor:pointer;z-index:3;box-shadow:0 10px 20px rgba(0,0,0,.45);transition:transform .2s}
+.arr:hover{transform:scale(1.08)}
+.arr.l{left:-10px}.arr.r{right:-10px}
+.newads{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;position:relative}
+.nad{display:flex;flex-direction:column;gap:10px}
+.nad .cr{aspect-ratio:4/5;border-radius:20px;padding:22px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;box-shadow:0 22px 40px -22px rgba(0,0,0,.8);transition:transform .35s}
+.nad .cr:hover{transform:translateY(-6px) rotate(-.6deg)}
+.nad .cr .hd{font-family:var(--disp);font-weight:900;font-size:clamp(22px,2.2vw,30px);line-height:1.05;position:relative;z-index:2;max-width:92%}
+.nad .cr .sb{font-size:14.5px;font-weight:600;margin-top:10px;position:relative;z-index:2;max-width:220px}
+.nad .cr .stats{display:flex;gap:14px;margin-top:auto;position:relative;z-index:2}.nad .cr .stats+.cta{margin-top:12px}
+.nad .cr .stats div{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1}
+.nad .cr .stats small{display:block;font-family:var(--body);font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.85}
+.nad .cr .cta{position:relative;z-index:2;margin-top:auto;background:#fff;color:var(--ink);font-weight:800;border-radius:12px;padding:11px;text-align:center;font-size:14px}
+.nad .cr img.pk{position:absolute;z-index:1;filter:drop-shadow(0 16px 20px rgba(0,0,0,.4))}
+.nad .meta{font-size:14.5px;color:#d9d1c3}
+.nad .meta b{color:var(--yel)}
+.cr1{background:linear-gradient(160deg,#FFC94F,#F26A2E);color:var(--ink)!important}
+.cr1 .cta{background:var(--ink)!important;color:#fff!important}
+.cr2{background:linear-gradient(160deg,#3b58b8,#151d45)}
+.cr3{background:linear-gradient(160deg,#8a5433,#24140b)}
+/* plan */
+.ph{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.ph .d{font-family:var(--disp);font-size:12px;font-weight:800;color:var(--c);letter-spacing:.04em}
+.ph h3{font-size:21px;margin:6px 0 10px}
+.ph ul{list-style:none}
+.ph li{padding:8px 0 8px 22px;position:relative;font-size:16px;border-top:1px dashed var(--line)}
+.ph li:first-child{border-top:0}
+.ph li:before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:3px;background:var(--c)}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.kp div{background:var(--ink);border-radius:16px;padding:16px;font-size:14px;color:#d8d0c3}
+.kp b{display:block;color:var(--yel);font-family:var(--disp);font-size:14px;margin-bottom:6px}
+.risk{background:var(--paper);border-radius:18px;padding:18px;font-size:15px}
+.risk b{display:block;font-family:var(--disp);font-size:15px;margin-bottom:8px}
+.risk p{color:var(--mut);margin-top:6px;font-size:14.5px}
+/* about */
+.about{background:var(--ink);color:#fff;border-radius:30px;padding:32px;display:grid;grid-template-columns:260px 1fr;gap:32px;position:relative;overflow:hidden}
+.about:before{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,44,.35),transparent 70%)}
+.about .ph0{position:relative}
+.about .ph0 img{border-radius:22px;width:100%}
+.about .ph0 span{position:absolute;left:12px;bottom:12px;background:var(--yel);color:var(--ink);font-weight:800;font-size:12px;padding:5px 11px;border-radius:99px}
+.about h2{margin-top:6px;font-size:clamp(28px,3vw,42px)}
+.about .role{color:var(--yel);font-weight:800;font-size:16.5px;margin-bottom:12px}
+.about p{color:#ddd5c8;font-size:16.5px;position:relative}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;position:relative}
+.tiles div{background:var(--ink2);border:1px solid var(--line-d);border-radius:16px;padding:14px}
+.tiles b{font-family:var(--disp);font-size:24px;color:var(--yel);display:block;line-height:1}
+.tiles span{font-size:13px;color:#cfc7b9;display:block;margin-top:6px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.why div{background:rgba(255,255,255,.05);border-left:4px solid var(--yel);border-radius:12px;padding:14px;font-size:14.5px;color:#e6dfd2}
+.why b{color:#fff;display:block;font-size:15.5px;margin-bottom:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative}
+.links a{text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;background:var(--yel);color:var(--ink);transition:transform .2s}
+.links a.o{background:transparent;color:#fff;border:1.5px solid #4a443c}
+.links a:hover{transform:translateY(-2px)}
+footer{padding:40px 0 60px;font-size:13.5px;color:var(--mut)}
+footer h4{font-size:16px;color:var(--ink);margin-bottom:8px}
+footer ol{margin:8px 0 0 20px;columns:2;column-gap:34px}
+footer li{margin:3px 0;break-inside:avoid}
+footer a{color:var(--ink)}
+/* SKU range */
+.range{background:linear-gradient(180deg,#1d1510,#100E0B);color:#fff;overflow:hidden}
+.range:before{content:"";position:absolute;width:700px;height:700px;right:-260px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(242,106,46,.35),transparent 65%);pointer-events:none}
+.range h2 em,.range .eb{color:var(--yel)}.range .eb b{background:var(--yel);color:var(--ink)}
+.range .lede{color:#d8d0c3}
+.rhead{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end;margin-bottom:22px}
+.rhead .lede{margin:0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:transparent;border:1.5px solid rgba(255,255,255,.25);color:#fff;font-family:var(--body);font-weight:800;font-size:15px;padding:11px 18px;border-radius:99px;cursor:pointer;transition:.25s}
+.tabs button:hover{border-color:var(--yel)}
+.tabs button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.skus{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sku{background:#fff;color:var(--ink);border-radius:20px;padding:14px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;animation:pop .45s both;transition:transform .3s,box-shadow .3s}
+.sku:hover{transform:translateY(-5px);box-shadow:0 18px 34px -16px rgba(255,185,44,.5)}
+.sku .im{width:96px;height:112px;border-radius:14px;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.sku .im img{width:100%;height:100%;object-fit:cover}
+.sku .im img.ct{object-fit:contain;padding:6px}
+.sku .im.ph{background:linear-gradient(150deg,#f7a9b8,#e2637f);color:#fff;font-family:var(--disp);font-weight:900;font-size:12px;text-align:center;line-height:1.2}
+.sku h4{font-family:var(--body);font-weight:800;font-size:15.5px;line-height:1.2;letter-spacing:0}
+.sku h4 small{font-weight:600;color:var(--mut);font-size:12.5px}
+.sku .pr{font-family:var(--disp);font-weight:800;font-size:19px;margin:6px 0 2px;line-height:1.1}
+.sku .pr small{font-family:var(--body);font-size:11px;font-weight:700;color:var(--mut);display:block;margin-top:3px}
+.sku .wh{font-size:12.5px;color:var(--mut);line-height:1.35}
+.sku .ch{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;line-height:1.3;padding:6px 10px;border-radius:12px}
+.ch.r{background:#ffe3df;color:#b0222c}.ch.g{background:#ddf3ee;color:#17675a}.ch.p{background:#ece7fb;color:#4a3696}
+.shelf{margin-top:30px}
+.shelf h3{font-size:clamp(20px,2vw,26px);margin-bottom:12px}
+.shelves{display:grid;grid-template-columns:repeat(7,1fr);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden}
+.shelves div{padding:16px 14px;border-right:1px solid rgba(255,255,255,.1);font-size:13.5px;color:#d8d0c3;line-height:1.4}
+.shelves div:last-child{border-right:0}
+.shelves b{display:block;font-family:var(--disp);color:var(--yel);font-size:15px;margin-bottom:6px}
+.shelves div.no b{color:#ff7f87}
+.shelves i{display:block;font-style:normal;font-family:var(--disp);font-weight:800;font-size:26px;color:#fff;margin-bottom:4px}
+.range .proofs{max-width:300px;grid-template-columns:1fr 1fr}
+.range .pf{background:#1c1814;border-color:#3a332b}.range .pf span{color:#cfc7b9}
+/* ad destinations */
+.dest{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin:16px 0}
+.dtab{width:100%;border-collapse:collapse;font-size:14px}
+.dtab th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#b9b1a3;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line-d)}
+.dtab td{padding:8px 6px;border-bottom:1px solid #2a2621;vertical-align:middle}
+.dtab td.n{font-family:var(--disp);font-weight:800;color:var(--yel);font-size:16px}
+.dtab .y{color:#5fd4c9;font-weight:800}.dtab .x{color:#ff7f87;font-weight:800}
+.dtab .rk{font-size:12px;color:#b9b1a3;white-space:nowrap}
+.adb .ln{font-size:12px;font-weight:700;color:#17675a;background:#ddf3ee;border-radius:9px;padding:5px 8px;line-height:1.3}
+.adb .ln.bad{background:#ffe3df;color:#b0222c}
+@media (max-width:1080px){.skus{grid-template-columns:1fr 1fr}.shelves{grid-template-columns:repeat(4,1fr)}.shelves div{border-bottom:1px solid rgba(255,255,255,.1)}.rhead,.dest{grid-template-columns:1fr}}
+@media (max-width:640px){.skus{grid-template-columns:1fr}.shelves{grid-template-columns:1fr 1fr}.dtab{font-size:12.5px}}
+#lb{position:fixed;inset:0;background:rgba(10,9,8,.92);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:200;padding:20px;cursor:zoom-out;gap:12px}
+#lb.on{display:flex;animation:pop .3s}
+#lb img{max-height:84vh;max-width:94vw;border-radius:14px}
+#lb p{color:#eee;font-size:15px;max-width:800px;text-align:center}
+@media (max-width:1080px){
+  .hero-in{grid-template-columns:1fr}.stage{height:540px;max-width:520px;margin:0 auto;width:100%}
+  .kpis{grid-template-columns:repeat(3,1fr)}.brief,.ab,.g2{grid-template-columns:1fr}.leaks,.g3,.newads,.why{grid-template-columns:1fr 1fr}
+  .ins,.adk,.wd,.g4{grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(3,1fr)}.kp{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}.about .ph0{max-width:240px}.tiles{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}nav .wrap{height:56px}nav .logo{height:24px}
+  .kpis{grid-template-columns:1fr 1fr}.leaks,.g3,.newads,.why,.flags,.jd .pts{grid-template-columns:1fr}.ins,.adk,.wd,.g4,.kp{grid-template-columns:1fr}
+  .trf{grid-template-columns:1fr 1fr 1fr}.trf b{font-size:19px}
+  .strip{grid-template-columns:1fr 1fr}.proofs{grid-template-columns:repeat(3,1fr)}.lad,.labs{gap:4px}.labs div{font-size:10.5px}.labs small{font-size:9.5px}.step .b span{font-size:11px}
+  .stage{height:520px}.fp1,.fp2{width:105px}.fp3{display:none}.toast{font-size:12px}.t2{right:-4px}
+  .dark .hbar{grid-template-columns:120px 1fr 28px;font-size:13px}.hbar{grid-template-columns:100px 1fr 50px}
+  .ab{padding:14px}.view{min-height:0;padding:12px}.pane{gap:10px}.pane .frame{width:calc(50% - 6px);border-width:5px;border-radius:20px}.frame figcaption{font-size:10.5px;padding:5px 6px}.mp{width:262px}footer ol{columns:1}section{padding:60px 0 20px}.redo{padding:20px}
+  .fd li{grid-template-columns:1fr;gap:6px}.tag{justify-self:start}
+}
+/* ---- v4: tighter layout ---- */
+.wrap{max-width:1380px;padding:0 16px}
+section{padding:44px 0 12px}
+h2{margin:10px 0 10px;max-width:1200px}
+.lede{margin-bottom:18px;max-width:920px}
+.hero{padding:36px 0 24px}
+.kpis{margin-top:20px;gap:10px}
+.card{padding:18px}
+.brief,.leaks,.g2,.g3{gap:14px}
+.leaks{margin-top:14px}.leak{min-height:210px;padding:20px}
+.thesis{margin-top:14px;padding:20px 24px}
+.ab{gap:16px;margin-bottom:14px;padding:18px;border-radius:22px}
+.view{min-height:500px;padding:14px}
+.redo{margin-top:16px;padding:24px;border-radius:22px}
+.fd li{padding:10px 0}
+/* problem card */
+.prob{background:var(--ink);color:#fff;border-radius:var(--r);padding:24px;position:relative;overflow:hidden}
+.prob:after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,44,.35),transparent 70%)}
+.prob .q{font-family:var(--disp);font-size:clamp(18px,1.6vw,23px);font-weight:600;line-height:1.38;margin:12px 0 16px;position:relative;z-index:1}
+.prob .q mark{background:none;color:var(--yel)}
+.prob .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.prob .pts div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px;font-size:13.5px;color:#dcd4c6;line-height:1.35}
+.prob .pts b{display:block;font-family:var(--disp);color:var(--yel);font-size:14px;margin-bottom:3px}
+.prob .funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;position:relative;z-index:1}
+.prob .funnel div{background:rgba(255,185,44,.12);border-radius:10px;padding:8px;font-size:12px;font-weight:700;color:#f3e9d8;text-align:center}
+.prob .funnel b{display:block;font-family:var(--disp);font-size:18px;color:#fff}
+/* hero phone rows */
+.row .sv2{display:block;font-size:10.5px;font-weight:800;color:var(--teal)}
+.ph-foot.g{background:#e6f6f2;color:#11695f}
+/* shop card mock */
+.scw{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%}
+.scm{width:262px;background:#fff;border:2px solid #b07a52;border-radius:18px;padding:10px;font-size:12px;box-shadow:0 22px 40px -22px rgba(0,0,0,.45)}
+.scm .im{height:150px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.scm .im img{height:140px;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}
+.scm h5{font-family:var(--body);font-size:14px;font-weight:700;margin:8px 0 4px}
+.scm .bul{font-size:11px;color:#444}
+.scm .pp{font-family:var(--disp);font-weight:800;font-size:20px;margin-top:6px}
+.scm .pp small{font-family:var(--body);font-size:12px;font-weight:700;color:var(--teal);margin-left:6px}
+.scm .svb{background:#e6f6f2;color:#11695f;border-radius:9px;padding:6px 8px;font-size:11.5px;font-weight:700;margin-top:6px;min-height:30px}
+.scm .svb.up{background:#fff3dc;color:#7a4b00}
+.scm .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.scm .pk button{border:1.5px solid #cfc6b7;background:#fff;border-radius:9px;padding:6px 2px;font-family:var(--body);font-size:10px;font-weight:800;cursor:pointer;line-height:1.25;position:relative;color:var(--ink)}
+.scm .pk button i{display:block;font-style:normal;font-weight:600;font-size:9.5px;color:#666}
+.scm .pk button u{display:block;text-decoration:none;color:var(--teal);font-size:9.5px}
+.scm .pk button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scm .pk button.sel i{color:#ddd}.scm .pk button.sel u{color:var(--yel)}
+.scm .pk button em{position:absolute;top:-8px;right:4px;background:var(--yel);color:var(--ink);font-style:normal;font-size:8px;border-radius:4px;padding:1px 4px}
+.scm .atc{background:var(--yel);border-radius:10px;text-align:center;font-weight:800;padding:10px;margin-top:8px;font-size:12.5px}
+.tapnote{width:100%;text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
+/* cart + checkout mocks */
+.cdm{width:292px;background:#fff;border-radius:22px;border:7px solid #111;overflow:hidden;font-size:11.5px;box-shadow:0 22px 44px -20px rgba(0,0,0,.5)}
+.cdm .hd{display:flex;justify-content:space-between;padding:10px 12px;font-weight:800;font-size:13px;border-bottom:1px solid #eee}
+.cdm .ban{background:var(--yel);text-align:center;font-weight:800;padding:6px;font-size:11px}
+.cdm .tier{padding:10px 12px 4px}
+.cdm .tier .tb{height:7px;background:#eee;border-radius:99px;position:relative;margin:16px 0 18px}
+.cdm .tier .tb i{position:absolute;inset:0 auto 0 0;width:58%;background:linear-gradient(90deg,var(--teal),#5ad8cd);border-radius:99px}
+.cdm .tier .tb span{position:absolute;top:-15px;font-size:9px;font-weight:800;transform:translateX(-50%);white-space:nowrap}
+.cdm .tier .tb s{position:absolute;top:11px;font-size:9px;font-weight:700;transform:translateX(-50%);white-space:nowrap;text-decoration:none;color:#555}
+.cdm .tier p{font-size:11px;font-weight:700;text-align:center}
+.cdm .li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;margin:8px 12px;border:1px solid #eee;border-radius:12px;padding:6px}
+.cdm .li img{width:44px;height:50px;object-fit:contain}
+.cdm .li b{display:block;font-size:11.5px}
+.cdm .li small{color:var(--teal);font-weight:800;font-size:10px}
+.cdm .li .p{font-family:var(--disp);font-weight:800;font-size:13px;text-align:right}
+.cdm .up{margin:0 12px;background:#fff7e3;border:1.5px dashed #e3b45a;border-radius:12px;padding:8px;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cdm .up b{font-size:11.5px}
+.cdm .up span.a{background:var(--ink);color:#fff;border-radius:8px;padding:5px 8px;font-weight:800;font-size:10px;white-space:nowrap}
+.cdm .xs{padding:8px 12px 4px}
+.cdm .xs h6{font-family:var(--disp);font-size:12px;margin-bottom:6px}
+.cdm .xr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cdm .xr div{border:1px solid #eee;border-radius:10px;padding:5px;text-align:center;font-size:9.5px;font-weight:700;line-height:1.25}
+.cdm .xr img{height:46px;width:100%;object-fit:contain;margin-bottom:3px}
+.cdm .xr em{display:block;font-style:normal;font-family:var(--disp);font-size:11px}
+.cdm .xr u{display:block;text-decoration:none;background:var(--yel);border-radius:6px;margin-top:3px;padding:2px 0;font-size:9px;font-weight:800}
+.cdm .plan{margin:8px 12px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px;font-size:11px;display:flex;justify-content:space-between;align-items:center}
+.cdm .plan b{color:var(--yel)}
+.cdm .ft{border-top:1px solid #eee;padding:8px 12px 12px}
+.cdm .ft .t{display:flex;justify-content:space-between;font-weight:800;font-size:13px}
+.cdm .ft .t small{display:block;color:var(--teal);font-size:10px}
+.cdm .ft .bn{background:var(--yel);border-radius:12px;text-align:center;font-weight:900;padding:10px;margin-top:7px;font-size:13px}
+.cdm .ft .bn small{display:block;font-weight:700;font-size:10px}
+.cdm .pay{margin:6px 12px;border:1.5px solid #e2dbcf;border-radius:11px;padding:8px;display:flex;justify-content:space-between;font-weight:800;font-size:11.5px}
+.cdm .pay.sel{border-color:var(--ink);background:#fff7e3}
+.cdm .pay small{display:block;font-weight:600;color:var(--mut);font-size:10px}
+.cdm .pay em{font-style:normal;color:var(--teal)}
+.cdm .cons{margin:6px 12px;font-size:10.5px;line-height:1.5}
+.cdm .cons div{display:flex;gap:6px;align-items:flex-start}
+.cdm .cons i{font-style:normal;width:13px;height:13px;border:1.5px solid #333;border-radius:3px;display:inline-grid;place-items:center;font-size:9px;flex:none;margin-top:2px}
+.cdm .cons i.on{background:var(--ink);color:#fff}
+.cdm .ok{background:linear-gradient(140deg,#1b1814,#3a2416);color:#fff;margin:10px 12px;border-radius:14px;padding:12px;position:relative;overflow:hidden}
+.cdm .ok b{font-family:var(--disp);font-size:15px;display:block}
+.cdm .ok img{position:absolute;right:-8px;bottom:-12px;width:64px;transform:rotate(10deg)}
+/* channel cells */
+.c-neu{background:#f4efe6;color:#3b362e}
+/* retention */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:var(--ink);color:#e6dfd3;border-radius:16px;padding:14px;font-size:13px;line-height:1.35}
+.stats b{display:block;font-family:var(--disp);font-size:26px;color:var(--yel);line-height:1;margin-bottom:6px}
+.stats small{display:block;color:#a79f91;font-size:11px;margin-top:6px}
+.ret{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden;transition:transform .3s}
+.rc:hover{transform:translateY(-4px)}
+.rc .k{display:inline-block;font-family:var(--disp);font-size:11px;font-weight:800;color:#fff;background:var(--c,var(--org));border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.rc h4{font-size:17px;font-weight:800;margin-bottom:6px;line-height:1.2}
+.rc p{font-size:14px;color:#3d382f;line-height:1.45}
+.rc .ev{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--teal)}
+.rc .ex{display:block;margin-top:6px;font-size:12.5px;background:var(--paper);border-radius:10px;padding:7px 9px;color:#2b2720}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;line-height:1.35;position:relative}
+.flow div b{display:block;font-family:var(--disp);font-size:13px;color:var(--org);margin-bottom:3px}
+.flow div:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--org);z-index:2}
+@media (max-width:1000px){.stats,.ret{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow div:after{display:none}.prob .funnel{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.stats,.ret{grid-template-columns:1fr}.prob .pts{grid-template-columns:1fr}}
+.offs{background:#fff7e3;border:1.5px dashed #e3b45a;border-radius:12px;padding:8px 9px;margin:8px 0;font-size:10.5px}
+.offs b{display:block;font-family:var(--disp);font-size:11.5px;margin-bottom:4px}
+.offs div{display:flex;justify-content:space-between;padding:2px 0;font-weight:700}
+.offs i{font-style:normal;color:var(--teal);font-weight:800}
+.gof{margin:8px 12px;border:1.5px dashed #e3b45a;border-radius:12px;padding:8px;background:#fffaf0}
+.gof h6{font-family:var(--disp);font-size:12px;margin-bottom:5px}
+.gof div{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;padding:3px 0;color:#7a4b00}
+.gof div.on{color:#11695f}
+.gof small{font-size:9.5px;font-weight:700;color:var(--mut)}
+.dcap{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fdecea;border-radius:10px;padding:6px 8px;margin:6px 0;font-size:10px;font-weight:700;color:#8a2a22}
+.dcap b{font-family:var(--disp);font-size:11px;white-space:nowrap}
+.pane.three{flex-wrap:nowrap;gap:10px;align-items:flex-start;justify-content:center}
+.pane.three .frame{width:calc((100% - 20px)/3);max-width:220px;border-width:5px;border-radius:20px}
+.pane.three .frame figcaption{font-size:11px;padding:6px 7px}
+/* ---- v6: colour rhythm ---- */
+#prices{background:linear-gradient(180deg,#eef3ff 0%,#f6f8ff 60%,var(--paper) 100%);margin-top:40px;padding-bottom:30px}
+#prices .eb,#prices h2 em{color:var(--blue)}
+#plan{background:linear-gradient(180deg,#fff4d6,#fffaf0);padding-bottom:30px}
+#plan h2 em{color:var(--red)}
+#retention{background:linear-gradient(180deg,#ffeee6 0%,#f4efff 100%);padding-bottom:40px}
+#retention .eb,#retention h2 em{color:var(--purp)}
+#site h2 em{color:var(--purp)}
+#site .eb{color:var(--purp)}
+/* audit blocks: tint + accent + alternate sides */
+.ab{position:relative;border:1px solid color-mix(in srgb,var(--acc,#ddd) 25%,#fff);background:linear-gradient(135deg,#fff 0%,#fff 45%,var(--tint,#fff) 100%)}
+.ab:before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:5px;border-radius:0 6px 6px 0;background:var(--acc,var(--org))}
+.ab:after{content:attr(data-l);position:absolute;right:14px;bottom:-26px;font-family:var(--disp);font-weight:900;font-size:150px;line-height:1;color:var(--acc,#000);opacity:.06;pointer-events:none}
+.ab .view{background:var(--tint2,var(--paper))}
+.ab .fd .fix{display:table;background:rgba(255,255,255,.75);border:1px solid color-mix(in srgb,var(--acc,#ddd) 30%,#fff);border-radius:8px;padding:3px 8px;margin-top:6px}
+.ab .seg button[aria-pressed=true]{background:var(--acc,var(--ink));color:#fff}
+.ab.flip{grid-template-columns:1.1fr .9fr}
+.ab.flip>div:first-child{order:2}
+.ab.flip:before{left:auto;right:0;border-radius:6px 0 0 6px}
+.ab.flip:after{right:auto;left:14px}
+.ab.tn1{--acc:#f26b2a;--tint:#ffe9db;--tint2:#fff2e9}
+.ab.tn2{--acc:#e03641;--tint:#ffe3e6;--tint2:#fff0f1}
+.ab.tn3{--acc:#7a4a2b;--tint:#f3e6da;--tint2:#f8f0e8}
+.ab.tn4{--acc:#1f9d8f;--tint:#dcf3ee;--tint2:#ebf8f5}
+.ab.tn5{--acc:#d6900a;--tint:#ffefc2;--tint2:#fff7df}
+.ab.tn6{--acc:#5b4bd6;--tint:#e7e3ff;--tint2:#f2efff}
+.ab.tn7{--acc:#2d479e;--tint:#dfe7ff;--tint2:#eef2ff}
+@media (max-width:900px){.ab.flip{grid-template-columns:1fr}.ab.flip>div:first-child{order:0}}
+/* compact ads top */
+#ads .lede{margin-bottom:12px}
+#ads .adk{gap:10px;margin-bottom:10px}
+#ads .adk div{padding:12px 14px;display:flex;align-items:center;gap:12px;border-radius:14px}
+#ads .adk b{font-size:clamp(22px,2vw,28px);flex:none}
+#ads .adk span{margin-top:0;font-size:13px;line-height:1.3}
+.ad3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+#ads .dcard{padding:14px 16px;border-radius:18px}
+#ads .dcard h3{font-size:15px;margin-bottom:6px}
+#ads .hbar{grid-template-columns:118px 1fr 22px;gap:8px;margin:3px 0;font-size:12.5px}
+#ads .hbar .t{height:9px}
+#ads .hbar b{font-size:13px}
+.ad2{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin-bottom:16px}
+.ad2 .dtab{font-size:12.5px}.ad2 .dtab td{padding:5px 6px}.ad2 .dtab th{padding:5px 6px;font-size:10.5px}
+.ad2 .wd{grid-template-columns:1fr 1fr;margin:0;gap:10px;align-content:start}
+.ad2 .wd div{font-size:13.5px;padding:12px}
+.adnote{font-size:12.5px;color:#cfc7b9;margin-top:6px}
+@media (max-width:1000px){.ad3,.ad2{grid-template-columns:1fr}#ads .adk div{display:block}}
+/* retention cards with mockups */
+.ret3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rc2{background:#fff;border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:22px;padding:14px 16px 18px;position:relative;overflow:hidden;transition:transform .3s}
+.rc2:hover{transform:translateY(-4px)}
+.rc2 .k{display:inline-block;font-family:var(--disp);font-size:11px;font-weight:800;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px;margin:12px 0 6px}
+.rc2 h4{font-size:18px;font-weight:800;margin-bottom:6px;line-height:1.2}
+.rc2 p{font-size:14px;color:#3d382f;line-height:1.45}
+.rc2 .ev{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--c)}
+.rc2 .ex{display:block;margin-top:8px;font-size:12.5px;background:var(--bg);border-radius:10px;padding:7px 9px;color:#2b2720}
+.rmk{background:var(--bg);border-radius:16px;padding:12px;height:178px;display:flex;flex-direction:column;justify-content:center;gap:7px;font-size:12px}
+.rmk .tnote{font-size:11px;font-weight:700;color:#5a544a;text-align:center}
+.wa .wah{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12.5px}
+.wa .wah i{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--yel);display:grid;place-items:center;font-style:normal;font-family:var(--disp)}
+.wa .wah small{font-weight:600;color:#6b665c}
+.wa .bub{background:#fff;border-radius:4px 12px 12px 12px;padding:7px 9px;max-width:88%;box-shadow:0 2px 0 rgba(0,0,0,.05);line-height:1.35}
+.wa .wab{background:#25a35a;color:#fff;font-weight:800;text-align:center;border-radius:10px;padding:7px;max-width:88%}
+.track .tr3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.track .nd{background:#fff;border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.track .nd img,.track .nd span{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.track .nd span{display:grid;place-items:center;background:var(--org);color:#fff;font-family:var(--disp);font-weight:900}
+.track .nd b{font-size:11.5px}.track .nd small{font-size:10px;color:#6b665c}
+.track .tbar{height:8px;background:#fff;border-radius:99px;overflow:hidden}
+.track .tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--org),var(--yel));border-radius:99px}
+.streak .sh{display:flex;justify-content:space-between;align-items:center}
+.streak .sh b{font-family:var(--disp);font-size:15px}
+.streak .sh span{background:var(--red);color:#fff;font-weight:800;font-size:11px;border-radius:99px;padding:3px 9px}
+.streak .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.streak .dots i{aspect-ratio:1;border-radius:6px;background:#fff;border:1px solid #f3c9cd;display:grid;place-items:center;font-style:normal;font-size:10px}
+.streak .dots i.d{background:var(--red);border-color:var(--red)}
+.streak .dots i.d:after{content:"✓";color:#fff;font-weight:900;font-size:10px}
+.streak .dots i.g{background:var(--yel);border-color:var(--yel)}
+.ref .rf{display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:8px}
+.ref .rf img{width:38px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.ref .rf img+img{margin-left:-18px}
+.ref .rf b{display:block;font-size:12.5px}.ref .rf small{color:#6b665c;font-size:10.5px}
+.ref .rl{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;border-radius:10px;padding:8px 10px;font-weight:700}
+.ref .rl span{background:#fff;color:var(--blue);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:800}
+.drop .dh{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:7px}
+.drop .dh img{width:46px;height:46px;object-fit:cover;border-radius:10px}
+.drop .dh b{display:block;font-size:12.5px}.drop .dh small{font-size:10.5px;color:#6b665c}
+.drop .nb{display:inline-block;background:var(--purp);color:#fff;font-size:9px;font-weight:800;border-radius:6px;padding:1px 6px}
+.drop .vote p{font-size:11px;font-weight:800;margin-bottom:3px}.drop .vote p i{font-weight:600;color:#7a7468}
+.drop .vote div{display:grid;grid-template-columns:70px 1fr 30px;align-items:center;gap:6px;font-size:11px;font-weight:700;margin:3px 0}
+.drop .vote div i{display:block;height:8px;border-radius:99px;background:var(--purp)}
+.drop .vote div b{text-align:right}
+.match .mr{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:4px 8px}
+.match .mr img{width:28px}
+.match .mr span{font-weight:700}
+.match .mr b{color:#e5a100;font-size:12px}.match .mr b.lo{color:#bbb}
+.match .nx{background:var(--teal);color:#fff;font-weight:800;border-radius:10px;padding:7px;text-align:center}
+@media (max-width:1000px){.ret3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.ret3{grid-template-columns:1fr}}
+/* ---- v7: GOAT-style phone mocks ---- */
+.pane.gps{gap:12px;flex-wrap:nowrap;align-items:flex-start}
+.gpw{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0;max-width:230px}
+.gp{width:100%;background:#fff;border:6px solid #111;border-radius:24px;overflow:hidden;font-family:var(--body);color:#111;box-shadow:0 20px 36px -20px rgba(0,0,0,.5)}
+.gp .gh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #eee;font-style:normal}
+.gp .gh i{font-style:normal;font-size:13px;width:34px}.gp .gh i:last-child{text-align:right}
+.gp .gh img{height:20px}
+.gp .gbar{background:#2d479e;color:#fff;text-align:center;padding:6px 4px;font-size:8.5px;letter-spacing:.02em}
+.gp .gbar b{display:block;font-weight:800}
+.gp .gd{display:flex;gap:3px;justify-content:center;margin-top:3px}.gp .gd i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)}.gp .gd i.on{background:#fff}
+.gp .grot{background:#eef1fb;padding:5px 8px;font-size:8px;color:#2d479e;font-weight:700;line-height:1.6}
+.gp .grot div:before{content:"↻ ";opacity:.6}
+.gp .gimg{height:190px;overflow:hidden}.gp .gimg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.gp .ghero{background:linear-gradient(170deg,#2a1a10,#5a3520);color:#fff;padding:12px 10px 12px;text-align:center}
+.gp .ghero .gk{display:inline-block;background:#ffb92c;color:#111;font-size:7.5px;font-weight:800;border-radius:4px;padding:2px 6px}
+.gp .ghero h6{font-family:var(--disp);font-size:13px;line-height:1.15;margin:7px 0 4px;letter-spacing:.01em}
+.gp .ghero p{font-size:9.5px;color:#e8dccd}
+.gp .gpo{display:flex;justify-content:center;margin:6px 0 2px}.gp .gpo img{width:52px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}.gp .gpo img+img{margin-left:-14px}
+.gp .gbtn{border-radius:9px;font-weight:800;font-size:9.5px;padding:8px 4px;margin-top:6px;text-align:center}
+.gp .gbtn.y{background:#ffb92c;color:#111}.gp .gbtn.w{background:transparent;color:#fff;border:1.5px solid #fff}
+.gp .gdoors{padding:10px}
+.gp .gdoors h6{font-family:var(--disp);font-size:12px;text-align:center;margin-bottom:8px}.gp .gdoors h6 em{font-style:normal;color:#2d479e;display:block}
+.gp .gdoor{display:grid;grid-template-columns:34px 1fr auto;gap:6px;align-items:center;border:1.5px solid #b07a52;border-radius:12px;padding:5px 7px;margin-bottom:6px;position:relative}
+.gp .gdoor img{width:34px}
+.gp .gdoor b{display:block;font-size:10.5px}.gp .gdoor small{font-size:8.5px;color:#666}
+.gp .gdoor span{font-family:var(--disp);font-weight:800;font-size:11px;text-align:right}.gp .gdoor span small{display:block;font-family:var(--body)}
+.gp .gdoor.hot{background:#fff7e3;border-color:#ffb92c}
+.gp .gdoor em{position:absolute;top:-7px;right:8px;background:#ffb92c;font-style:normal;font-size:7px;font-weight:800;border-radius:4px;padding:1px 5px}
+.gcap{font-size:12px;font-weight:700;text-align:center;line-height:1.3;color:#3d382f}
+.gcap b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--acc,var(--org));color:#fff;font-size:10px;margin-right:5px}
+/* PDP mock */
+.gp.pdp{padding-bottom:10px}
+.gp .pp1{display:flex;align-items:center;gap:6px;padding:9px 10px 4px}.gp .pp1 b{font-family:var(--disp);font-size:15px}.gp .pp1 s{color:#888;font-size:10px}.gp .pp1 span{background:#e03641;color:#fff;font-size:8px;font-weight:800;border-radius:5px;padding:2px 6px}
+.gp .pp2{display:flex;justify-content:space-between;align-items:baseline;padding:4px 10px}.gp .pp2 b{font-family:var(--disp);font-size:10.5px}.gp .pp2 small{font-size:8px;color:#666}
+.gp .pk3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px 10px}
+.gp .pk3 div{border:1.5px solid #d9d2c6;border-radius:9px;padding:5px 4px;font-size:8px;position:relative;line-height:1.3}
+.gp .pk3 div.sel{background:#ffb92c;border-color:#e3a21f}
+.gp .pk3 b{display:block;font-family:var(--disp);font-size:8.5px}.gp .pk3 em{display:block;font-style:normal;font-weight:800;font-size:10px}
+.gp .pk3 small{display:block;color:#444}.gp .pk3 u{display:inline-block;text-decoration:none;font-size:7px;font-weight:800;margin-top:2px}
+.gp .pk3 u.s{background:#111;color:#fff;border-radius:4px;padding:1px 4px}
+.gp .pk3 i{position:absolute;top:-7px;left:4px;background:#e03641;color:#fff;font-style:normal;font-size:6.5px;font-weight:800;border-radius:4px;padding:1px 4px}
+.gp .new{position:relative;outline:2px dashed #1f9d8f;outline-offset:2px;border-radius:10px}
+.gp .nw{position:absolute;top:-8px;right:6px;background:#1f9d8f;color:#fff;font-size:7px;font-weight:800;border-radius:4px;padding:1px 5px}
+.gp .sub2{margin:8px 10px 4px;border:1.5px solid #d9d2c6;border-radius:10px;padding:5px 7px}
+.gp .sub2 label{display:flex;align-items:flex-start;gap:6px;font-size:9.5px;font-weight:700;padding:3px 0;flex-wrap:wrap}
+.gp .sub2 label i{width:10px;height:10px;border-radius:50%;border:1.5px solid #111;flex:none;margin-top:1px}
+.gp .sub2 label.on i{background:#111;box-shadow:inset 0 0 0 2px #fff}
+.gp .sub2 small{display:block;width:100%;padding-left:16px;font-size:8px;color:#1f9d8f;font-weight:800}
+.gp .pq{display:grid;grid-template-columns:auto 1fr;gap:5px;padding:6px 10px}.gp .pq span{border:1.5px solid #ccc;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:700}.gp .pq b{background:#ffb92c;border-radius:8px;display:grid;place-items:center;font-size:10px}
+.gp .byb{margin:6px 10px;text-align:center;font-size:9.5px;padding:6px;border:1.5px solid #111}.gp .byb b{color:#2d479e}
+.gp .gift{margin:8px 10px 0;background:#2d479e;color:#fff;border-radius:10px;padding:8px;font-size:9px}.gp .gift span{display:inline-block;background:#ffb92c;color:#111;font-weight:800;font-size:7px;border-radius:4px;padding:1px 5px;margin-bottom:3px}.gp .gift b{display:block;font-family:var(--disp);font-size:10px}
+.good{margin-top:12px;background:#fff;border:1px solid color-mix(in srgb,var(--acc) 30%,#fff);border-radius:14px;padding:12px 14px}
+.good h5{font-family:var(--disp);font-size:14px;margin-bottom:6px;color:var(--acc)}
+.good div{display:flex;gap:8px;font-size:14px;line-height:1.4;padding:3px 0}
+.good i{font-style:normal;color:#fff;background:#1f9d8f;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:none;margin-top:1px}
+.ret3{grid-template-columns:repeat(4,1fr)}
+/* ---- v7: phone view ---- */
+@media (max-width:900px){
+ .pane.gps{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;scroll-snap-type:x mandatory}
+ .gpw{flex:0 0 200px;scroll-snap-align:center}
+ .pane.three{overflow-x:auto;justify-content:flex-start}
+ .pane.three .frame{flex:0 0 46%;max-width:none}
+ .view{min-height:0}
+ .ret3{grid-template-columns:1fr 1fr}
+ .lad{gap:5px}.lad .step b{font-size:11px}
+}
+@media (max-width:620px){
+ .wrap{padding:0 12px}
+ h2{font-size:clamp(26px,7.4vw,34px)}
+ .lede{font-size:15px}
+ .ab{padding:14px;border-radius:18px}
+ .ab:after{font-size:96px}
+ .fd li{grid-template-columns:52px 1fr;gap:8px;font-size:14.5px}
+ .fd li b{font-size:15.5px}
+ .ret3{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr!important}
+ .stats b{font-size:21px}
+ .flow{grid-template-columns:1fr}
+ .scw{gap:10px}.scm{width:100%;max-width:300px}
+ .cdm{width:100%;max-width:300px}
+ .pane{flex-wrap:wrap}
+ .labs span,.labs small{font-size:9.5px}
+ .ins{grid-template-columns:1fr!important}
+ .toast{display:none}
+ .hero .kpis{margin-top:44px}
+ .lad{height:230px;margin-top:18px}
+ .step .b{border-radius:8px 8px 3px 3px;padding-top:6px}
+ .step .b span{font-size:10.5px!important}
+ .labs div{font-size:9.5px!important}.labs small{font-size:8.5px!important}
+ .insc b{font-size:24px}
+ .proofs{grid-template-columns:repeat(4,1fr)!important}
+ .adk{grid-template-columns:1fr 1fr!important}
+ .kpis{grid-template-columns:1fr 1fr}
+ .prob .pts{grid-template-columns:1fr}
+ .pgrid{overflow-x:auto}
+}
+.chx{margin-top:14px}
+.chx summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid #c9d5f5;border-radius:14px;padding:12px 16px;font-weight:800;color:var(--blue)}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary span:after{content:" ↓";transition:transform .2s;display:inline-block}
+.chx[open] summary span:after{content:" ↑"}
+.chx summary i{font-style:normal;font-size:12.5px;color:var(--mut);font-weight:700}
+.chx[open] summary{margin-bottom:12px}
+.chx .pgrid,.chx .proofs{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav><div class="wrap">
+  <a href="#top"><img class="logo" src="assets/img/logo-white.svg" alt="GOAT Life"></a>
+  <ul id="nl">
+    <li><a href="#brief"><b>01</b>Brief</a></li>
+    <li><a href="#range"><b>02</b>SKUs</a></li>
+    <li><a href="#site"><b>03</b>Storefront</a></li>
+    <li><a href="#ads"><b>04</b>Meta ads</a></li>
+    <li><a href="#prices"><b>05</b>Channels</a></li>
+    <li><a href="#plan"><b>06</b>90 days</a></li>
+    <li><a href="#retention"><b>07</b>Retention</a></li>
+    <li><a href="#me">About me</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow gl1"></div><div class="glow gl2"></div><div class="glow gl3"></div><div class="grain"></div>
+  <div class="wrap hero-in">
+    <div class="rv">
+      <span class="kick"><i></i>D2C teardown · goatlife.co.in · 9 Dec 2026</span>
+      <h1>127K visits a month. <span class="hl">Let's make more of them buy, buy bigger and come back.</span></h1>
+      <p class="lead">The full storefront walked on mobile, from homepage to checkout. Every pack should say <b>what a pouch costs and how many rupees it saves</b>. The cart should sell the shaker and the jar. A plan should be the cheapest way to eat GOAT. Each fix comes with proof and a mock-up.</p>
+      <div class="ctas"><a class="btn y" href="#site">See the storefront fixes →</a><a class="btn o" href="#retention">Retention ideas</a></div>
+    </div>
+    <div class="stage rv" style="--d:.15s">
+      <img class="fp fp1" src="assets/cut/mango-madness.webp" alt="">
+      <img class="fp fp2" src="assets/cut/tiramisu.webp" alt="">
+      <img class="fp fp3" src="assets/cut/almond-kulfi.webp" alt="">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="ph-h">goatlife.co.in · redesigned buy box</div>
+        <div class="ph-t">Mocha Marvel, pick your pack</div>
+        <div class="ph-prod"><img src="assets/cut/mocha-marvel.webp" alt=""><div><b>75g · 20g protein</b><span>Price per pouch on every option</span></div></div>
+        <div class="row"><span class="ic" style="background:#8a8172">5</span><div><b>Pack of 5</b><small>₹599</small></div><span class="p">₹120<span class="sv2">each</span></span></div>
+        <div class="row"><span class="ic" style="background:#6b3f26">10</span><div><b>Pack of 10</b><small>₹1,099</small></div><span class="p">₹110<span class="sv2">save ₹99</span></span></div>
+        <div class="row me"><span class="ic" style="background:#111">15</span><div><b>Pack of 15 · best value</b><small>₹1,499</small></div><span class="p">₹100<span class="sv2">save ₹298</span></span></div>
+        <div class="row"><span class="ic" style="background:var(--teal)">∞</span><div><b>Plan · 30 a month</b><small>₹2,699 · skip anytime</small></div><span class="p">₹90<span class="sv2">save ₹895</span></span></div>
+        <div class="ph-foot g">You save ₹298 vs buying three 5-packs</div>
+      </div>
+      <div class="toast t1"><i style="background:var(--teal)">✓</i><div>Free shaker unlocked<small>Cart tier above ₹1,699</small></div></div>
+      <div class="toast t2"><i style="background:var(--org)">₹</i><div>₹50 off above ₹1,399<small>Named in the top bar, code GOAT50</small></div></div>
+      <div class="toast t3"><i style="background:var(--purp)">↻</i><div>Plan: ₹90 a breakfast<small>Skip or swap on WhatsApp</small></div></div>
+    </div>
+  </div>
+  <div class="wrap kpis">
+    <div class="kpi rv"><b><span class="num" data-count="127">0</span>K</b><span>visits a month, up 13.6% month on month (Similarweb)</span></div>
+    <div class="kpi rv" style="--d:.05s"><b><span class="num" data-count="87">0</span>%</b><span>of visits on mobile, so every fix here is designed for a phone</span></div>
+    <div class="kpi rv" style="--d:.1s"><b><span class="num" data-count="81">0</span>%</b><span>of organic search is the brand name: visitors arrive ready to buy</span></div>
+    <div class="kpi rv" style="--d:.15s"><b><span class="num" data-count="61">0</span>%</b><span>of referral visits come from coupon sites hunting a code</span></div>
+    <div class="kpi rv" style="--d:.2s"><b>₹0</b><span>saved by subscribing vs buying the same 30 pouches once</span></div>
+    <div class="kpi rv" style="--d:.25s"><b>0/<span class="num" data-count="23">0</span></b><span>live Meta ads that land on a plan, the box builder or a bundle</span></div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<!-- 01 BRIEF -->
+<section id="brief"><div class="wrap">
+  <div class="eb rv"><b>01</b>The brief and the traffic</div>
+  <h2 class="rv">Most visitors already know GOAT. <em>The site sells them one small pack, once.</em></h2>
+  <svg class="squig rv" viewBox="0 0 130 12"><path d="M2 8 Q 12 0 22 6 T 42 6 T 62 6 T 82 6 T 102 6 T 128 4"/></svg>
+  <div class="brief" style="margin-top:16px">
+    <div class="prob rv">
+      <span class="tag md">My problem statement</span>
+      <p class="q">goatlife.co.in gets 127K visits a month, mostly from people who already know GOAT. The site shows them <mark>a percentage, not what a pouch costs or what a bigger pack saves</mark>. The cart offers more oats but never the shaker or jar, and the subscription saves nothing. So people buy small, once, and come back through an ad or a coupon site.</p>
+      <div class="pts">
+        <div><b>Convert</b>₹ a pouch and ₹ saved on every card, page and cart line</div>
+        <div><b>Basket</b>cart tiers on pack steps, plus the shaker, jar and merch</div>
+        <div><b>Repeat</b>plans that save, WhatsApp reorders, rewards for streaks</div>
+      </div>
+      <div class="funnel">
+        <div><b>Traffic</b>name every offer up front, so buyers don't leave to hunt a code</div>
+        <div><b>Conversion</b>clear packs, real offers, fewer exits at the cart</div>
+        <div><b>AOV</b>10 and 15-packs and add-ons, sold in rupees</div>
+        <div><b>LTV</b>a plan from the first order</div>
+      </div>
+    </div>
+    <div class="card rv" style="--d:.1s">
+      <span class="ptag">Similarweb · Sep to Nov 2026</span>
+      <h3 style="margin-top:8px">Who comes to goatlife.co.in</h3>
+      <div class="trf">
+        <div><b><span class="num" data-count="87">0</span>%</b><span>on mobile</span></div>
+        <div><b>3:23</b><span>per visit, 3.07 pages</span></div>
+        <div><b><span class="num" data-count="49">0</span>%</b><span>bounce rate</span></div>
+      </div>
+      <div class="bars">
+        <div class="hbar hot"><span>Organic search</span><div class="t"><i data-w="100"></i></div><b>43.2%</b></div>
+        <div class="hbar"><span>Paid search</span><div class="t"><i data-w="50.1"></i></div><b>21.6%</b></div>
+        <div class="hbar"><span>Direct</span><div class="t"><i data-w="49.6"></i></div><b>21.4%</b></div>
+        <div class="hbar"><span>Paid social</span><div class="t"><i data-w="13"></i></div><b>5.6%</b></div>
+        <div class="hbar"><span>Display</span><div class="t"><i data-w="12.2"></i></div><b>5.3%</b></div>
+        <div class="hbar"><span>Email + Gen AI</span><div class="t"><i data-w="4.1"></i></div><b>1.8%</b></div>
+      </div>
+      <div class="flags">
+        <div class="flagc"><b>81%</b>of organic search is branded. Non-brand demand ("overnight oats", "protein breakfast") barely reaches the site</div>
+        <div class="flagc"><b>85%</b>of paid-search clicks come from one rival's name: "superyou"</div>
+        <div class="flagc"><b>61%</b>of referral visits come from coupon sites (GrabOn, Couponsly), mid-checkout</div>
+      </div>
+      <div class="proofs">
+        <figure class="pf" data-cap="Similarweb: traffic and engagement, Sep to Nov 2026"><img src="assets/sw/sw-traffic.png" alt=""><span>Traffic</span></figure>
+        <figure class="pf" data-cap="Similarweb: marketing channels"><img src="assets/sw/sw-channels.png" alt=""><span>Channels</span></figure>
+        <figure class="pf" data-cap="Similarweb: organic search is 81% branded"><img src="assets/sw/sw-organic.png" alt=""><span>Branded search</span></figure>
+        <figure class="pf" data-cap="Similarweb: paid search terms, 'superyou' 85%"><img src="assets/sw/sw-paid.png" alt=""><span>Paid search</span></figure>
+        <figure class="pf" data-cap="Similarweb: referrals are coupon sites"><img src="assets/sw/sw-referrals.png" alt=""><span>Referrals</span></figure>
+      </div>
+    </div>
+  </div>
+  <div class="leaks">
+    <div class="leak l1 rv"><span class="n">LEAK 1 · PRICE CLARITY</span><div class="big">"28% OFF"</div><p>That's what a Mocha 15-pack says. What it never says: ₹100 a pouch, ₹298 less than three 5-packs.</p><img src="assets/cut/mocha-marvel.webp" alt=""></div>
+    <div class="leak l2 rv" style="--d:.08s"><span class="n">LEAK 2 · THE CART</span><div class="big">0 add-ons</div><p>"People also bought" offers more 5-packs of oats. The shaker (₹299), glass jar (₹499) and tees never show up in the cart.</p><img src="assets/cut/cookies-cream.webp" alt=""></div>
+    <div class="leak l3 rv" style="--d:.16s"><span class="n">LEAK 3 · THE PLAN</span><div class="big">₹3,099 = ₹3,099</div><p>30 pouches on subscription cost the same as the one-time 30-box. Two 15-packs cost less: ₹2,998.</p><img src="assets/cut/choconut-crunch.webp" alt=""></div>
+  </div>
+  <div class="thesis rv">D2C wins on the second, third and tenth order. <em>Show every pack's saving in rupees, put one more thing in every cart, and start a plan with the first order.</em></div>
+</div></section>
+
+<!-- 02 RANGE -->
+<section id="range" class="range"><div class="wrap" style="position:relative">
+  <div class="rhead">
+    <div><div class="eb rv"><b>02</b>The range</div>
+    <h2 class="rv">21 listings, five lines. <em>Every shelf stocks a different slice.</em></h2></div>
+    <p class="lede rv">Every GOAT Life SKU on 9 Dec 2026: price per pouch, the site's pack prices, where it's sold, and the one thing I'd act on.</p>
+  </div>
+  <div class="tabs rv" id="rtabs"></div>
+  <div class="skus" id="skus"></div>
+  <div class="shelf rv">
+    <h3>Where each shelf stands</h3>
+    <div class="shelves">
+      <div><b>goatlife.co.in</b><i>21</i>listings: 16 in Shop, 4 hidden, plus the Variety Box page that 4 ads link to</div>
+      <div><b>Blinkit</b><i>16</i>in Bengaluru: 8 flavours, 4 combos, 4 twin packs. Mumbai has 9, without Brownie or Choco-Nut. No Chocolate Pie in either</div>
+      <div><b>Zepto</b><i>15</i>in Mumbai: 8 flavours incl. Brownie, Pie and Strawberry Swirl, packs at no discount. Bengaluru store: just 2</div>
+      <div><b>BigBasket</b><i>6</i>flavours on the brand page at ₹69 and ₹119; no Tiramisu, Cookies & Cream, Brownie or Pie</div>
+      <div class="no"><b>Instamart</b><i>4</i>twin packs in Mumbai, all sold out. 1 in Bengaluru, sold out. None in Delhi or Gurugram</div>
+      <div><b>Flipkart</b><i>16+</i>seller listings: singles, 3 and 5-packs, ₹62 to ₹148 a pouch</div>
+      <div><b>Amazon</b><i>10+</i>sold by GoOAT with Prime: 5-packs with a glass jar, mixed 6 and 10-packs, a Choco-Nut 10-pack</div>
+    </div>
+    <div class="proofs" style="margin-top:12px;grid-template-columns:repeat(6,1fr)">
+      <figure class="pf" data-cap="The Variety Box page 4 ads link to: ₹469 / ₹649 / ₹759 for 6 / 9 / 12"><img src="assets/sku/variety-box.jpg" alt=""><span>Variety Box page</span></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 WEBSITE -->
+<section id="site"><div class="wrap">
+  <div class="eb rv"><b>03</b>Storefront audit, homepage to checkout</div>
+  <h2 class="rv">Five stops on the way to an order. <em>Proof first, my redesign one tap away.</em></h2>
+  <p class="lede rv">Walked on mobile in December 2026: homepage, Shop page, every product, cart drawer, GoKwik checkout, box builder and subscription builder. High severity means it changes what a buyer pays, how much they buy or whether they come back.</p>
+
+  <div class="ab rv tn1" data-l="A">
+    <div>
+      <div class="ab-h"><span class="ico" style="background:var(--org)">A</span><h3>Homepage</h3></div>
+      <p class="sub">The first screen decides whether a branded visitor buys a plan or a single pack.</p>
+      <ul class="fd">
+        <li><span class="tag hi">High</span><div><b>"Extra Discounts On Checkout!" names no discount</b>The blue bar under the menu rotates that line with "As Seen On Shark Tank" and "Free Shipping Above ₹499". Real offers apply automatically: ₹50 off above ₹1,399 (GOAT50), ₹100 off above ₹2,199 (GOAT100) and 5% off prepaid. None is named before the cart, so the reason to buy more stays hidden.<span class="fix">name the offer in the same bar: "₹50 off above ₹1,399 · GOAT50"</span></div></li>
+        <li><span class="tag hi">High</span><div><b>The hero sells the 10g range, not the promise</b>No headline, no button. "20g protein, 30 seconds, tastes like dessert" never appears.<span class="fix">promise plus two buttons: tasting box and plans</span></div></li>
+        <li><span class="tag md">Med</span><div><b>24 choices before a first decision</b>8 flavour cards in a one-card carousel, each with 3 pack sizes.<span class="fix">three doors first, flavours second</span></div></li>
+        <li><span class="tag hi">High</span><div><b>The discount breaks at the builder</b>Home says "Pick 20 save 10%, Pick 30 save 15%". The builder shows 8% and 12%.<span class="fix">one source for every discount</span></div></li>
+      </ul>
+    </div>
+    <div class="view">
+      <div class="seg" role="group"><button data-p="0" aria-pressed="true">Proof · now</button><button data-p="1" aria-pressed="false">Redesign · 3 fixes</button></div>
+      <div class="pane on three">
+        <figure class="frame" data-cap="Homepage top bar on mobile, 10 Dec 2026: 'Extra Discounts On Checkout!' with no amount or code"><img src="assets/shots/home-offer-bar.jpg" alt=""><figcaption>"Extra discounts", but which?</figcaption></figure>
+        <figure class="frame" data-cap="Homepage hero on mobile, 9 Dec 2026"><img src="assets/shots/home-mobile-hero.jpg" alt=""><figcaption>Hero: 10g range, no promise, no button</figcaption></figure>
+        <figure class="frame" data-cap="Homepage flavour carousel on mobile"><img src="assets/shots/home-mobile-card.jpg" alt=""><figcaption>One card per swipe, three packs each</figcaption></figure>
+      </div>
+      <div class="pane gps">
+        <div class="gpw"><div class="gp">
+          <div class="gh"><i>☰</i><img src="assets/img/logo.svg" alt=""><i>⌕ ◫</i></div>
+          <div class="gbar"><b>₹50 OFF ABOVE ₹1,399 · CODE GOAT50</b><span class="gd"><i class="on"></i><i></i><i></i><i></i></span></div>
+          <div class="grot"><div>₹100 off above ₹2,199 · GOAT100</div><div>Extra 5% off when you pay online</div><div>Free shipping above ₹499</div></div>
+          <div class="gimg"><img src="assets/shots/home-mobile-hero.jpg" alt=""></div>
+        </div><p class="gcap"><b>1</b>The offer, named, in the bar that's already there</p></div>
+        <div class="gpw"><div class="gp">
+          <div class="gh"><i>☰</i><img src="assets/img/logo.svg" alt=""><i>⌕ ◫</i></div>
+          <div class="gbar"><b>₹50 OFF ABOVE ₹1,399 · CODE GOAT50</b></div>
+          <div class="ghero"><span class="gk">AS SEEN ON SHARK TANK</span><h6>20G PROTEIN BREAKFAST. READY IN 30 SECONDS.</h6><p>Tastes like dessert. No spoon, no stove.</p><div class="gpo"><img src="assets/cut/tiramisu.webp" alt=""><img src="assets/cut/mocha-marvel.webp" alt=""><img src="assets/cut/mango-madness.webp" alt=""></div><div class="gbtn y">TRY 5 FLAVOURS · ₹499</div><div class="gbtn w">PLANS FROM ₹90 A POUCH</div></div>
+        </div><p class="gcap"><b>2</b>The promise and two clear next steps</p></div>
+        <div class="gpw"><div class="gp">
+          <div class="gh"><i>☰</i><img src="assets/img/logo.svg" alt=""><i>⌕ ◫</i></div>
+          <div class="gbar"><b>₹100 OFF ABOVE ₹2,199 · CODE GOAT100</b></div>
+          <div class="gdoors"><h6>Ridiculously Tasty. <em>Start Here.</em></h6>
+            <div class="gdoor"><img src="assets/cut/almond-kulfi.webp" alt=""><div><b>Try it</b><small>5 flavours, once</small></div><span>₹499</span></div>
+            <div class="gdoor hot"><em>MOST PICKED</em><img src="assets/cut/mango-madness.webp" alt=""><div><b>Make it a habit</b><small>30 a month · skip anytime</small></div><span>₹90<small>/pouch</small></span></div>
+            <div class="gdoor"><img src="assets/cut/cookies-cream.webp" alt=""><div><b>Build a box</b><small>20 or 30, your mix</small></div><span>from ₹95<small>/pouch</small></span></div>
+            <div class="gbtn y">SEE ALL FLAVOURS ↓</div></div>
+        </div><p class="gcap"><b>3</b>Three doors before 24 choices</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ab rv tn2 flip" data-l="B">
+    <div>
+      <div class="ab-h"><span class="ico" style="background:var(--red)">B</span><h3>Shop page cards</h3></div>
+      <p class="sub">Every visitor picks a pack here. The card shows a percentage and leaves the maths to the buyer.</p>
+      <ul class="fd">
+        <li><span class="tag hi">High</span><div><b>No price per pouch, no rupees saved</b>A Mocha 15-pack shows "₹1,499, 28% off" against a ₹2,085 MRP. It never says ₹100 a pouch, or ₹298 less than three 5-packs. The product page already shows both; the Shop card doesn't. Baymard finds 86% of stores skip unit prices, and shoppers then miss the best-value option.<span class="fix">₹ a pouch on every chip, "you save ₹X" under the price</span></div></li>
+        <li><span class="tag hi">High</span><div><b>Same price, different MRP, different badge</b>Brownie, Tiramisu and Cookies &amp; Cream all cost ₹649 for 5. Brownie's MRP is ₹695 and the other two are ₹745, so identical packs show 6% and 12% off. Mango's MRP is ₹700; the other core flavours are ₹695.<span class="fix">one MRP per protein tier, savings shown in ₹</span></div></li>
+        <li><span class="tag md">Med</span><div><b>The bigger packs never explain themselves</b>"Best Deal" sits on the 15-pack, but the card never says what the step up from 5 to 10 to 15 is worth: ₹10, then ₹20 less per pouch on core flavours, and ₹15 to ₹27 on desserts.<span class="fix">show the step-up saving on the chip itself</span></div></li>
+        <li><span class="tag lo">Note</span><div><b>The team already tests packs</b>Carts carry a "Pack test: B (no Pack of 24)" attribute, so a pack-size A/B test is live. That makes it the right place to test per-pouch display next.<span class="fix">add a "₹ per pouch" variant to the live test</span></div></li>
+      </ul>
+    </div>
+    <div class="view">
+      <div class="seg" role="group"><button data-p="0" aria-pressed="true">Proof · now</button><button data-p="1" aria-pressed="false">Redesign · tap the packs</button></div>
+      <div class="pane on" style="flex-direction:column">
+        <figure class="frame wide" style="width:min(640px,100%)" data-cap="goatlife.co.in Shop page, Dec 2026: badges show % off an MRP (6%, 22%, 30%, 13%); no price per pouch and no rupees saved"><img src="assets/shots/shop-cards.jpg" alt="Shop page product cards"><figcaption>% badges only: 6%, 22%, 30%, 13%. No ₹ per pouch</figcaption></figure>
+      </div>
+      <div class="pane">
+        <div class="scw">
+          <div class="scm" data-def="2" data-p='[[5,599],[10,1099],[15,1499]]'>
+            <div class="im" style="background:linear-gradient(160deg,#5a3520,#2a170c)"><img src="assets/cut/mocha-marvel.webp" alt=""></div>
+            <h5>Mocha Marvel High Protein Oats</h5>
+            <div class="bul">✓ 20g protein · ✓ 30-second breakfast</div>
+            <div class="pk"><button>PACK OF 5<i>₹120 each</i><u>&nbsp;</u></button><button>PACK OF 10<i>₹110 each</i><u>save ₹99</u></button><button><em>BEST VALUE</em>PACK OF 15<i>₹100 each</i><u>save ₹298</u></button></div>
+            <div class="pp"></div>
+            <div class="svb"></div>
+            <div class="atc">ADD TO CART</div>
+          </div>
+          <div class="scm" data-def="1" data-p='[[5,649],[10,1149],[15,1549]]'>
+            <div class="im" style="background:linear-gradient(160deg,#e8d9c7,#b98d6a)"><img src="assets/cut/tiramisu.webp" alt=""></div>
+            <h5>Tiramisu High Protein Oats</h5>
+            <div class="bul">✓ 20g protein · ✓ dessert range</div>
+            <div class="pk"><button>PACK OF 5<i>₹130 each</i><u>&nbsp;</u></button><button>PACK OF 10<i>₹115 each</i><u>save ₹149</u></button><button><em>BEST VALUE</em>PACK OF 15<i>₹103 each</i><u>save ₹398</u></button></div>
+            <div class="pp"></div>
+            <div class="svb"></div>
+            <div class="atc">ADD TO CART</div>
+          </div>
+        </div>
+        <div class="tapnote">Tap a pack: the price, ₹ per pouch and rupees saved update live. Prices are today's site prices.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redo rv" id="ladder">
+    <span class="rtag">Redesign · the pack ladder, in rupees</span>
+    <h3>Every step up should say what it saves. <em>The plan should be the cheapest GOAT on the site.</em></h3>
+    <div class="seg" role="group"><button data-l="now" aria-pressed="false">Now</button><button data-l="new" aria-pressed="true">Proposed</button></div>
+    <div class="lad" id="lad"></div>
+    <div class="labs" id="labs"></div>
+    <div class="rules">
+      <div class="rule"><b>1 · Every step cheaper per pouch</b>Today the builder's 20 and 30-boxes cost ₹110 and ₹105 a pouch, more than a 15-pack. Proposed: 20-box ₹1,899 (₹95), 30-box ₹2,749 (₹92).</div>
+      <div class="rule"><b>2 · Make commitment pay</b>One plan, 30 a month at ₹2,699 (₹90 a pouch), the cheapest GOAT on the site. Today the plan costs ₹3,099 (₹103), more than two 15-packs.</div>
+      <div class="rule"><b>3 · Keep the plan the best deal</b>Whatever a pack costs elsewhere, a GOAT plan on the site should always be the lowest price per pouch, so loyal buyers have a reason to order direct.</div>
+    </div>
+    <p class="fine"><b>Margin check (illustrative; COGS and freight aren't public):</b> ₹90 a pouch is ₹13 below today's plan, about ₹400 on a 30-pouch box. Test it on half of product-page traffic, and keep it if plan sign-ups and second-month renewals rise enough to cover it.</p>
+  </div>
+
+  <div class="ab rv tn3" data-l="C">
+    <div>
+      <div class="ab-h"><span class="ico" style="background:var(--brown)">C</span><h3>Product page</h3></div>
+      <p class="sub">The strongest page on the site. Two small additions, nothing to rebuild.</p>
+      <ul class="fd">
+        <li><span class="tag md">Med</span><div><b>No way to subscribe from here</b>The plan lives on its own page and isn't mentioned on any product page, so the most committed visitor never sees it.<span class="fix">a small "Subscribe &amp; save 10%" option under the pack cards</span></div></li>
+        <li><span class="tag lo">Low</span><div><b>No route to the box builder</b>Someone who wants two flavours has to go back to the menu to find "Build Your Own Box".<span class="fix">a "Mix flavours? Build your own box" link under Add to cart</span></div></li>
+      </ul>
+      <div class="good">
+        <h5>Already working well</h5>
+        <div><i>✓</i>Pack cards show ₹ a pouch and "SAVE ₹99 / ₹298" in rupees. This is the pattern the Shop cards should copy</div>
+        <div><i>✓</i>"Best value" tag on the 15-pack, "Starter pack" on the 5</div>
+        <div><i>✓</i>Frequently Bought Together bundle lifts the basket</div>
+        <div><i>✓</i>Free-gift nudge (Strawberry Swirl) with the order</div>
+        <div><i>✓</i>Benefits grid, Shark Tank and secure-checkout badges</div>
+        <div><i>✓</i>Sticky pack selector and Add to cart on mobile</div>
+      </div>
+    </div>
+    <div class="view">
+      <div class="seg" role="group"><button data-p="0" aria-pressed="true">Proof · now</button><button data-p="1" aria-pressed="false">Redesign</button></div>
+      <div class="pane on">
+        <figure class="frame" data-cap="Mocha Marvel product page on mobile"><img src="assets/shots/pdp-mobile-top.jpg" alt=""><figcaption>Clean, strong product page</figcaption></figure>
+        <figure class="frame" data-cap="Pack cards on the product page: ₹ per pouch and SAVE ₹ already shown"><img src="assets/shots/pdp-mobile-packs.jpg" alt=""><figcaption>₹ a pouch and SAVE ₹: done right</figcaption></figure>
+      </div>
+      <div class="pane">
+        <div class="gpw"><div class="gp pdp">
+          <div class="gh"><i>☰</i><img src="assets/img/logo.svg" alt=""><i>⌕ ◫</i></div>
+          <div class="pp1"><b>₹599</b><s>₹695</s><span>FLAT 14% OFF</span></div>
+          <div class="pp2"><b>Choose your pack size</b><small>₹120 per pouch</small></div>
+          <div class="pk3">
+            <div class="sel"><b>Pack Of 5</b><em>₹599</em><small>₹120 / pouch</small><u>Starter pack</u></div>
+            <div><b>Pack Of 10</b><em>₹1,099</em><small>₹110 / pouch</small><u class="s">SAVE ₹99</u></div>
+            <div><i>BEST VALUE</i><b>Pack Of 15</b><em>₹1,499</em><small>₹100 / pouch</small><u class="s">SAVE ₹298</u></div>
+          </div>
+          <div class="sub2 new"><span class="nw">NEW</span>
+            <label class="on"><i></i>One-time purchase</label>
+            <label><i></i>Subscribe &amp; save 10% <small>30 a month · ₹90 a pouch · skip anytime</small></label>
+          </div>
+          <div class="pq"><span>−&nbsp;&nbsp;1&nbsp;&nbsp;+</span><b>ADD TO CART</b></div>
+          <div class="byb new"><span class="nw">NEW</span>Mix flavours? <b>Build your own box →</b></div>
+          <div class="gift"><span>FREE GIFT</span><b>Grab your gift before it floats away</b></div>
+        </div><p class="gcap">Same page, same style: one subscribe option and one link added</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ab rv tn4 flip" data-l="D">
+    <div>
+      <div class="ab-h"><span class="ico" style="background:var(--teal)">D</span><h3>Cart drawer and checkout</h3></div>
+      <p class="sub">The last screens before money changes hands. Every offer here should push the basket up a step.</p>
+      <ul class="fd">
+        <li><span class="tag hi">High</span><div><b>"People also bought" never shows the ritual</b>The row shows only more 5-packs (Tiramisu, Cookies &amp; Cream at ₹649) and Choco Hazelnut. The Go Sipper shaker (₹299, hidden from Shop), the glass jar with spoon (₹499) and two ₹1,199 tees never appear.<span class="fix">"complete the ritual" row, plus a 5-pack + jar starter kit like GOAT's Amazon listings</span></div></li>
+        <li><span class="tag hi">High</span><div><b>The first milestone is won before it starts</b>The bar opens with free shipping at ₹499, but the cheapest pack is ₹599, so every cart has already won it. A discount only lifts AOV when it sits above what people buy anyway: above the 10-pack.<span class="fix">₹50 off above ₹1,399 · free shaker above ₹1,699 · ₹100 off above ₹2,199</span></div></li>
+        <li><span class="tag md">Med</span><div><b>No "go one size up" nudge</b>A 5-pack buyer is never told that 5 more pouches cost ₹500 and save ₹99; a 15-pack buyer is never told they're ₹200 from a free shaker.<span class="fix">one-tap upgrade line under the item</span></div></li>
+        <li><span class="tag lo">Add</span><div><b>Nothing after payment</b>No one-click add-on after payment showed up anywhere in the flow. That moment carries no risk to the sale already made: in ReConvert's data across 40,000+ Shopify stores, one-click offers convert at 4.7% on average.<span class="fix">one-tap "add a shaker for ₹249, same parcel", then a plan invite</span></div></li>
+      </ul>
+    </div>
+    <div class="view">
+      <div class="seg" role="group"><button data-p="0" aria-pressed="true">Proof · now</button><button data-p="1" aria-pressed="false">Redesign</button></div>
+      <div class="pane on">
+        <figure class="frame" style="width:200px" data-cap="Cart drawer, Dec 2026: free shipping at ₹499 (below any pack), Rs 50 off at ₹1,399, Rs 100 off at ₹2,199, and a 'Pack of 3 New Flavours @199' add-on"><img src="assets/shots/cart-drawer.jpg" alt=""><figcaption>First milestone: ₹499, below any pack</figcaption></figure>
+        <figure class="frame" style="width:200px" data-cap="Cart drawer, People Also Bought: more oats only (Cookies and Cream ₹649, Choco Hazelnut ₹199); no shaker, jar or merch"><img src="assets/shots/cart-also-bought.jpg" alt=""><figcaption>"Also bought": oats only</figcaption></figure>
+      </div>
+      <div class="pane">
+        <div class="cdm">
+          <div class="hd"><span>Your Cart (1 item)</span><span>✕</span></div>
+          <div class="ban">EXTRA 5% OFF ON PREPAID</div>
+          <div class="tier"><div class="tb"><i style="width:38%"></i><span style="left:31%">₹1,399</span><span style="left:54%">₹1,699</span><span style="left:88%">₹2,199</span><s style="left:31%">₹50 off ✓</s><s style="left:54%">Free shaker</s><s style="left:88%">₹100 off</s></div><p>Add ₹200 more for a free Go Sipper shaker</p></div>
+          <div class="li"><img src="assets/cut/mocha-marvel.webp" alt=""><div><b>Mocha Marvel · Pack of 15</b><small>₹100 a pouch · you save ₹298</small></div><div class="p">₹1,499</div></div>
+          <div class="up"><div><b>Add the jar + spoon for ₹499</b><br>unlocks the free shaker too</div><span class="a">+ ADD</span></div>
+          <div class="xs"><h6>Complete the ritual</h6><div class="xr">
+            <div><img src="assets/sku/sipper.jpg" alt="">Go Sipper<em>₹299</em><u>+ ADD</u></div>
+            <div><img src="assets/sku/jar.jpg" alt="">Jar + spoon<em>₹499</em><u>+ ADD</u></div>
+            <div><img src="assets/sku/tee-black.jpg" alt="">Breakfast tee<em>₹1,199</em><u>+ ADD</u></div>
+          </div></div>
+          <div class="plan"><span>Subscribe instead: <b>₹90 a pouch</b></span><span>→</span></div>
+          <div class="ft"><div class="t"><span>Estimated total</span><span>₹1,449<small>₹348 saved · GOAT50 applied</small></span></div><div class="bn">BUY NOW<small>Extra 5% off on prepaid orders</small></div></div>
+        </div>
+        <div class="cdm">
+          <div class="hd"><span>Order placed ✓</span><span>#GL1042</span></div>
+          <div class="ok"><b>Breakfast is on its way.</b>15 pouches, arriving in 2 days.<img src="assets/cut/mango-madness.webp" alt=""></div>
+          <div class="li"><img src="assets/sku/sipper.jpg" alt=""><div><b>Add a Go Sipper, same parcel</b><small>₹249 · one tap, no re-payment</small></div><div class="p">₹249</div></div>
+          <div class="up"><div><b>Make this a plan</b><br>30 a month at ₹90 a pouch, from box 2</div><span class="a">START</span></div>
+          <div class="cons" style="margin-bottom:12px"><div>💬 Reorder, skip or swap any time on WhatsApp</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ab rv tn6" data-l="E">
+    <div>
+      <div class="ab-h"><span class="ico" style="background:var(--purp)">E</span><h3>Boxes and subscription</h3></div>
+      <p class="sub">The two pages built for repeat buying don't hold what the ads sell.</p>
+      <ul class="fd">
+        <li><span class="tag hi">High</span><div><b>The builder skips all three dessert flavours</b>No Brownie, Tiramisu or Cookies & Cream, yet 12 of 23 ads land on dessert pages. A buyer who came for Tiramisu can't build a box around it. On Amazon, GOAT already sells Brownie + Tiramisu and Tiramisu + Cookies &amp; Cream 10-packs.<span class="fix">desserts in, with a cap: up to 3 in a box of 20 and 5 in a box of 30</span></div></li>
+        <li><span class="tag hi">High</span><div><b>Bigger boxes cost more per pouch</b>The builder's 20-box is ₹2,199 (₹110 a pouch) and its 30-box ₹3,149 (₹105). Both cost more per pouch than a ₹1,499 15-pack (₹100), so the biggest boxes are the worst deal.<span class="fix">20-box ₹1,899 (₹95), 30-box ₹2,749 (₹92)</span></div></li>
+        <li><span class="tag hi">High</span><div><b>One plan: 30 a month for ₹3,099</b>The same as the one-time 30-box. No Brownie, and it costs more than two 15-packs.<span class="fix">30 a month at ₹2,699 (₹90 a pouch)</span></div></li>
+        <li><span class="tag md">Med</span><div><b>10g pouches priced like 20g</b>Choco Hazelnut costs ₹103 in the plan and ₹65 to ₹75 in the 10g boxes.<span class="fix">price by protein tier</span></div></li>
+      </ul>
+    </div>
+    <div class="view">
+      <div class="seg" role="group"><button data-p="0" aria-pressed="true">Proof · now</button><button data-p="1" aria-pressed="false">Redesign</button></div>
+      <div class="pane on">
+        <figure class="frame" data-cap="Box builder: 8% and 12% off, no dessert flavours"><img src="assets/shots/box-builder.jpg" alt=""><figcaption>8% and 12%, no desserts</figcaption></figure>
+        <figure class="frame" data-cap="Subscription builder: one plan, 30 a month, ₹3,099"><img src="assets/shots/subscription-builder.jpg" alt=""><figcaption>One plan, ₹3,099</figcaption></figure>
+      </div>
+      <div class="pane">
+        <div class="mp"><div class="bar"><i>‹</i><img src="assets/img/logo.svg" alt=""><i>⌕</i></div><div class="bd">
+          <div class="mh" style="font-size:15px">Build your box · 13 picked</div>
+          <div class="prog"><i></i><span style="left:33%">10 · 5%</span><span style="left:66%">20 · 10%</span><span style="left:92%">30 · 15%</span></div>
+          <div class="ms">Box of 20 at ₹1,899: ₹95 a pouch. Or 30 a month at ₹90.</div>
+          <div class="dcap"><b>Desserts 3 of 3</b><span>a 20-box holds 3 desserts · a 30-box holds 5</span></div>
+          <div class="flv">
+            <div><em>20g</em><img src="assets/cut/tiramisu.webp" alt="">Tiramisu<span class="q">1</span></div>
+            <div><em>20g</em><img src="assets/cut/cookies-cream.webp" alt="">C&amp;C<span class="q">1</span></div>
+            <div><em>20g</em><img src="assets/img/brownie-fudge.jpg" alt="" style="object-fit:cover">Brownie<span class="q">1</span></div>
+            <div><em>20g</em><img src="assets/cut/mocha-marvel.webp" alt="">Mocha<span class="q">4</span></div>
+            <div><em>20g</em><img src="assets/cut/mango-madness.webp" alt="">Mango<span class="q">2</span></div>
+            <div><em>20g</em><img src="assets/cut/almond-kulfi.webp" alt="">Kulfi<span class="q">2</span></div>
+            <div><em>20g</em><img src="assets/cut/choconut-crunch.webp" alt="">Choconut<span class="q">2</span></div>
+            <div><em class="b">10g</em><img src="assets/cut/choco-hazelnut.webp" alt="">Hazelnut<span class="q" style="background:#eee">₹70</span></div>
+          </div>
+          <div class="tot"><span>13 of 20</span><span>₹1,899 · 7 more to pick</span></div>
+        </div></div>
+        <div class="mp"><div class="bar"><i>‹</i><img src="assets/img/logo.svg" alt=""><i>⌕</i></div><div class="bd">
+          <div class="mh" style="font-size:15px">Pick your breakfast plan</div>
+          <div class="ms">Any flavours, desserts included. Change them every month.</div>
+          <div class="pcard sel"><b>Daily · 30 a month</b><p>Every morning, or two people</p><div class="pr">₹2,699<small>₹90 each</small></div></div>
+          <div class="pcard"><b>Skip, swap or pause</b><p>Any month, on WhatsApp</p><div class="pr">Free<small>no lock-in</small></div></div>
+          <div class="ctrl"><div>⏭ Skip</div><div>⇄ Swap</div><div>⏸ Pause</div></div>
+          <div class="perk">✓ Delivery every 15 or 30 days<br>✓ Change flavours on WhatsApp<br>✓ New drops reach subscribers first</div>
+          <div class="mcta k">START WEEKDAY PLAN</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+</div></section>
+
+<!-- 04 ADS -->
+<section id="ads" class="dark"><div class="wrap">
+  <div class="eb rv"><b>04</b>Meta Ads Library: the traffic coming in</div>
+  <h2 class="rv">23 live ads, strong on cravings. <em>None sells the habit.</em></h2>
+  <p class="lede rv">Every ad live on the "Gooat" page in India on 9 Dec 2026, in Meta's impression order (#1 shown most). Tap a card to open it in the Ad Library.</p>
+  <div class="adk">
+    <div class="rv"><b class="num" data-count="23">0</b><span>live ads, 7 of them creator or founder partnerships</span></div>
+    <div class="rv" style="--d:.05s"><b>10 · 13</b><span>videos · images</span></div>
+    <div class="rv" style="--d:.1s"><b class="num" data-count="17">0</b><span>launched between 1 and 8 December</span></div>
+    <div class="rv" style="--d:.15s"><b>22 · 1 · 0</b><span>land on product pages · a collection · the builder or plan</span></div>
+  </div>
+  <div class="ad3">
+    <div class="dcard rv"><h3>What the ad sells</h3><div id="sellBars"></div></div>
+    <div class="dcard rv" style="--d:.05s"><h3>Creative angle</h3><div id="angBars"></div></div>
+    <div class="dcard rv" style="--d:.1s"><h3>Where the 23 ads land</h3><div id="landBars"></div><p class="adnote">All link to goatlife.co.in; none to the homepage, builder or plan.</p></div>
+  </div>
+  <div class="filters rv" id="filters"></div>
+  <div class="car rv">
+    <button class="arr l" aria-label="Scroll left">‹</button>
+    <div class="adrow" id="adrow"></div>
+    <button class="arr r" aria-label="Scroll right">›</button>
+  </div>
+
+  <div class="redo rv" style="background:var(--ink2);border:1px solid var(--line-d)">
+    <span class="rtag">Redesign · three ads I'd add</span>
+    <h3>Keep the cravings. <em>Add the ads that sell the plan.</em></h3>
+    <div class="newads">
+      <div class="nad">
+        <div class="cr cr1"><div class="hd">₹90 for 20g protein.</div><div class="sb">Cheaper than your cold coffee. Delivered every month.</div><img class="pk" src="assets/cut/mocha-marvel.webp" alt="" style="width:46%;right:-4%;bottom:24%;transform:rotate(10deg)"><div class="stats"><div>20g<small>PROTEIN</small></div><div>30s<small>PREP</small></div><div>₹90<small>A DAY</small></div></div><div class="cta">Start my plan</div></div>
+        <div class="meta"><b>Value</b> · lands on the plans page · for price-aware, COD-heavy buyers</div>
+      </div>
+      <div class="nad">
+        <div class="cr cr2"><div class="hd">Day 1 of never skipping breakfast.</div><div class="sb">30 pouches a month. Skip, swap or pause on WhatsApp.</div><img class="pk" src="assets/cut/mango-madness.webp" alt="" style="width:38%;right:30%;bottom:22%;transform:rotate(-10deg)"><img class="pk" src="assets/cut/almond-kulfi.webp" alt="" style="width:38%;right:-4%;bottom:25%;transform:rotate(12deg)"><div class="cta">Pick 3 flavours</div></div>
+        <div class="meta"><b>Ritual</b> · lands on the weekday plan · reuses the creator videos</div>
+      </div>
+      <div class="nad">
+        <div class="cr cr3"><div class="hd">Dessert for breakfast. Every weekday.</div><div class="sb">Tiramisu, Brownie and Cookies & Cream in one box.</div><img class="pk" src="assets/cut/tiramisu.webp" alt="" style="width:34%;right:30%;bottom:16%;transform:rotate(-8deg)"><img class="pk" src="assets/cut/cookies-cream.webp" alt="" style="width:33%;right:-2%;bottom:18%;transform:rotate(10deg)"><div class="cta">Subscribe to the Dessert Box</div></div>
+        <div class="meta"><b>Craving → plan</b> · lands on the Dessert Box with subscribe on</div>
+      </div>
+    </div>
+    <p class="fine">Advantage+ no longer caps spend on existing customers, so ROAS can rise while the customer base stalls. I'd exclude subscribers and 60-day buyers from prospecting and read new-customer share in the Audience Segments report.</p>
+  </div>
+</div></section>
+
+<!-- 05 CHANNELS -->
+<section id="prices"><div class="wrap">
+  <div class="eb rv"><b>05</b>Channel check · context</div>
+  <h2 class="rv">Quick commerce finds new buyers. <em>The site keeps them.</em></h2>
+  <p class="lede rv">Prices per pouch on 9 Dec 2026, in Mumbai and Bengaluru (Instamart also in Delhi and Gurugram).</p>
+  <div class="ins" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="insc g rv"><b>Acquisition</b><span>Blinkit, Zepto and Instamart get GOAT tried: single pouches, 10-minute delivery, bought at the moment of craving. That's a channel worth growing.</span></div>
+    <div class="insc rv" style="--d:.06s"><b>Watch</b><span>Where a pouch costs 10% or more below the site's 5-pack, some repeat orders may move off D2C. The site's answer is bigger packs and plans, not price matching.</span></div>
+    <div class="insc g rv" style="--d:.12s"><b>Borrow from Amazon</b><span>GOAT's own Amazon listings ship a glass jar with every 5-pack at about the site's 5-pack price (Mocha 5 + jar ₹597 vs ₹599 on the site, where the jar is ₹499 extra). They also sell two-flavour dessert 10-packs at ₹108 to ₹112 a pouch. Both ideas belong on the site.</span></div>
+  </div>
+  <details class="chx">
+    <summary><span>See the full price table and screenshots</span><i>9 flavours · 7 channels · 8 screenshots</i></summary>
+  <div class="pgrid rv"><table id="ptab"></table></div>
+  <div class="legend"><span><i style="background:#ffe0dc"></i>10% or more below the site's 5-pack</span><span><i style="background:#f4efe6"></i>Within 10%</span><span><i style="background:var(--teal)"></i>Site's 15-pack beats every channel</span><span><i style="background:#efebe3"></i>Listed but sold out</span><span>~ tracker average to May 2026</span></div>
+  <div class="proofs" style="grid-template-columns:repeat(8,1fr);margin-top:12px">
+    <figure class="pf" data-cap="Blinkit, 'goat life', 9 Dec 2026"><img src="assets/shots/price-blinkit.jpg" alt=""><span>Blinkit</span></figure>
+    <figure class="pf" data-cap="Zepto, 'goat life', 9 Dec 2026: Choco Pie ₹78; 2-packs at exactly 2 × single"><img src="assets/shots/price-zepto.jpg" alt=""><span>Zepto</span></figure>
+    <figure class="pf" data-cap="BigBasket, 'goat life', 9 Dec 2026"><img src="assets/shots/price-bigbasket.jpg" alt=""><span>BigBasket</span></figure>
+    <figure class="pf" data-cap="Swiggy Instamart, Andheri West, Mumbai, 9 Dec 2026: four GOAT Life twin packs, every one sold out"><img src="assets/shots/price-instamart.jpg" alt=""><span>Instamart</span></figure>
+    <figure class="pf" data-cap="Flipkart, 'goat life oats', 9 Dec 2026: Choco-Nut Crunch 5-pack ₹447 from a seller"><img src="assets/shots/price-flipkart.jpg" alt=""><span>Flipkart</span></figure>
+    <figure class="pf" data-cap="Blinkit, Koramangala, Bengaluru, 9 Dec 2026: the store stocks a different slice than Mumbai"><img src="assets/shots/price-blinkit-blr.jpg" alt=""><span>Blinkit BLR</span></figure>
+    <figure class="pf" data-cap="Amazon.in search, 10 Dec 2026: GOAT 5-packs bundled with a glass jar (Mocha ₹596.96, Kulfi ₹645.74, Choco-Nut ₹692.16, Tiramisu ₹746.30); Brownie + Tiramisu 10-pack ₹1,078.20; Choco-Nut 10-pack ₹1,199"><img src="assets/shots/amazon-search.jpg" alt=""><span>Amazon</span></figure>
+    <figure class="pf" data-cap="Amazon.in, 10 Dec 2026: GOAT bundles sold by GoOAT, fulfilled by Amazon, Prime delivery"><img src="assets/shots/amazon-bundles.jpg" alt=""><span>Amazon bundles</span></figure>
+  </div>
+  </details>
+</div></section>
+
+<!-- 06 PLAN -->
+<section id="plan"><div class="wrap">
+  <div class="eb rv"><b>06</b>The first 90 days</div>
+  <h2 class="rv">Fix what costs orders, grow the basket, <em>then scale the traffic that converts.</em></h2>
+  <div class="g3" style="margin-top:16px">
+    <div class="ph rv" style="--c:var(--org)"><div class="d">DAYS 1 TO 21</div><h3>Fix what costs orders</h3><ul><li>₹ a pouch and ₹ saved on every card, PDP and cart line</li><li>One MRP per tier and one rounding rule</li><li>Cart tiers above the 10-pack; shaker, jar and merch in the cart</li><li>Ad typos ("\n", "10 DAY") and the Instagram bio domain</li></ul></div>
+    <div class="ph rv" style="--c:var(--teal);--d:.08s"><div class="d">DAYS 22 TO 60</div><h3>Grow basket and repeat</h3><ul><li>Subscribe &amp; save and a build-your-box link on product pages</li><li>WhatsApp cart recovery and a pack-size reorder nudge</li><li>Offers named in the top bar</li><li>5-pack + jar starter kit, as on Amazon</li><li>One-tap add-on after payment</li></ul></div>
+    <div class="ph rv" style="--c:var(--red);--d:.16s"><div class="d">DAYS 61 TO 90</div><h3>Scale traffic that converts</h3><ul><li>Ads land on plans, the Dessert Box and bundles</li><li>Use-case and recipe pages for non-brand search</li><li>Referral: give 5 pouches, get 5</li><li>Exclude subscribers from prospecting</li></ul></div>
+  </div>
+  <div class="kp">
+    <div class="rv"><b>Revenue per visitor</b>127K visits a month is the base to grow</div>
+    <div class="rv" style="--d:.04s"><b>Conversion rate</b>By device and by landing page</div>
+    <div class="rv" style="--d:.08s"><b>Pouches per order</b>Share of 10 and 15-pack orders</div>
+    <div class="rv" style="--d:.12s"><b>Add-on attach rate</b>Shaker, jar and merch per 100 carts</div>
+    <div class="rv" style="--d:.16s"><b>Plan share and 60-day repeat</b>Whether the site owns the habit</div>
+  </div>
+</div></section>
+
+<!-- 07 RETENTION -->
+<section id="retention"><div class="wrap">
+  <div class="eb rv"><b>07</b>More retention ideas</div>
+  <h2 class="rv">A breakfast is bought every week. <em>Build the site around the next order.</em></h2>
+  <p class="lede rv">Industry context first, then four low-cost plays sized for GOAT's unit economics. Benchmarks come from public research, listed in the sources below.</p>
+  <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+    <div class="rv" style="background:linear-gradient(140deg,#1b1814,#3a2416)"><b>70%</b>of online carts are abandoned before purchase<small>Baymard, average of 50 studies</small></div>
+    <div class="rv" style="--d:.04s;background:linear-gradient(140deg,#12302d,#1d5a53)"><b>~20%</b>90-day repeat rate for D2C brands in India's big metros (17.4% to 23.8%)<small>ClickPost, 2026</small></div>
+    <div class="rv" style="--d:.08s;background:linear-gradient(140deg,#231d47,#3d2f86)"><b>11.1% vs 2.6%</b>click-through on automated WhatsApp journeys vs broadcasts<small>Outlook Business, Indian D2C data</small></div>
+    <div class="rv" style="--d:.12s;background:linear-gradient(140deg,#4a1418,#8c2a31)"><b>+9.4%</b>more spent when shoppers have a free-shipping minimum to reach<small>Harvard Business School study</small></div>
+  </div>
+  <h3 class="rv" style="font-size:20px;margin:6px 0 4px">The WhatsApp lifecycle, timed to the pack</h3>
+  <div class="flow">
+    <div class="rv"><b>Day 0</b>Order confirmed, with a 30-second "how to make it" video</div>
+    <div class="rv" style="--d:.04s"><b>Day 1 to 2</b>Shipped and delivered updates; ask for a flavour rating</div>
+    <div class="rv" style="--d:.08s"><b>Last pouch</b>Reorder nudge on day 5, 12 or 18 for a 5, 10 or 15-pack, with a one-tap link</div>
+    <div class="rv" style="--d:.12s"><b>Day 25</b>Plan invite with the saving in ₹: "₹895 less than 5-packs"</div>
+    <div class="rv" style="--d:.16s"><b>Day 45</b>Lapsed? Offer the ₹199 new-flavour trio, not a sitewide code</div>
+    <div class="rv" style="--d:.2s"><b>Month 6 · 12</b>Plan rewards: glass jar free at month 6, the breakfast tee at the 12th renewal</div>
+  </div>
+  <div class="ret3">
+    <div class="rc2 rv" style="--c:#25a35a;--bg:#e8f7ee">
+      <div class="rmk wa">
+        <div class="wah"><i>G</i>GOAT Life <small>business account</small></div>
+        <div class="bub">2 pouches left in your Mocha 15-pack ☕ Want the same box again?</div>
+        <div class="bub">Same box: ₹1,499 · ₹100 a pouch. Make it a plan: ₹90.</div>
+        <div class="wab">↻ Reorder in one tap</div>
+      </div>
+      <span class="k">WhatsApp</span><h4>Reorder nudges sized to the pack</h4><p>A 5-pack runs out in a week of weekdays; a 15-pack lasts three. Send the nudge near the last pouch, with a one-tap reorder link and the bigger pack's saving.</p><span class="ev">Automated journeys: 11.1% CTR vs 2.6% for broadcasts</span>
+    </div>
+    <div class="rc2 rv" style="--c:var(--org);--bg:#fff1e6;--d:.05s">
+      <div class="rmk track">
+        <div class="tr3"><div class="nd on"><span>M1</span><b>Plan starts</b><small>30 a month</small></div><div class="nd"><img src="assets/sku/jar.jpg" alt=""><b>Month 6</b><small>glass jar, free</small></div><div class="nd"><img src="assets/sku/tee-black.jpg" alt=""><b>Month 12</b><small>breakfast tee</small></div></div>
+        <div class="tbar"><i style="width:38%"></i></div>
+        <div class="tnote">Month 4 of 6 · jar ships with box 6</div>
+      </div>
+      <span class="k">Loyalty</span><h4>Rewards for staying, not for buying</h4><p>The glass jar free at month 6 of a plan, the "Hot people eat breakfast" tee at the 12th renewal. Only people who have already stayed get them, so the cost lands after the revenue.</p><span class="ex">A 30-a-month plan brings ₹16,194 by month 6 and ₹32,388 by month 12. At retail value the jar is about 3% of six months' revenue and the tee about 4% of a year's; at cost, far less.</span>
+    </div>
+    <div class="rc2 rv" style="--c:var(--blue);--bg:#e9efff">
+      <div class="rmk ref">
+        <div class="rf"><img src="assets/cut/mango-madness.webp" alt=""><img src="assets/cut/almond-kulfi.webp" alt=""><div><b>Riya sent you 2 free pouches</b><small>with your first order of 10 or more</small></div></div>
+        <div class="rl">goatlife.co.in/r/RIYA <span>Copy</span></div>
+        <div class="tnote">Riya gets 2 pouches in her next box when you order</div>
+      </div>
+      <span class="k">Referral</span><h4>Give 2 pouches, get 2</h4><p>A friend gets 2 free pouches on a first order of 10 or more; the referrer gets 2 in their next box. The reward only ships alongside a paid order, and two pouches cost GOAT far less than a ₹200 discount.</p><span class="ev">Referral traffic converts at 2.5% to 3.5% on average</span>
+    </div>
+    <div class="rc2 rv" style="--c:var(--purp);--bg:#f1edff;--d:.05s">
+      <div class="rmk drop">
+        <div class="dh"><img src="assets/sku/filter-coffee.jpg" alt=""><div><span class="nb">SUBSCRIBERS FIRST</span><b>New: Filter Coffee</b><small>in your next box, 7 days before the shop</small></div></div>
+        <div class="vote"><p>Vote the next flavour <i>(illustrative)</i></p><div><span>Rasmalai</span><i style="width:46%"></i><b>46%</b></div><div><span>Biscoff</span><i style="width:34%"></i><b>34%</b></div><div><span>Kesar pista</span><i style="width:20%"></i><b>20%</b></div></div>
+      </div>
+      <span class="k">Drops</span><h4>Subscribers taste first</h4><p>New flavours reach plan members a week before the shop, with a vote on the next one. It gives people a reason to stay that isn't a discount.</p><span class="ex">Pairs with the "Pack of 3 new flavours @199" already in the cart.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="me" style="padding-top:40px"><div class="wrap">
+  <div class="about rv">
+    <div class="ph0"><img src="assets/img/preetam.jpg" alt="Preetam Priyabrat"><span>Gurugram · open to relocate</span></div>
+    <div>
+      <div class="eb" style="color:var(--yel)">About me</div>
+      <h2>Preetam Priyabrat</h2>
+      <div class="role">Growth &amp; Strategy · operator turning builder</div>
+      <p>I founded Gripply, a design-led phone accessories D2C brand, and ran it end to end: product, pricing, packaging, the Shopify store and Meta ads. Before that, operations and B2G sales at my family's industrial group in Indore, and sourcing at African Industries Group across five countries. Now in Hive School's PGP; B.Tech from MIT Manipal.</p>
+      <div class="tiles">
+        <div><b>~4.5x</b><span>ROAS on Gripply's Meta campaigns</span></div>
+        <div><b>150+</b><span>customers at a pop-up that sold out in a day</span></div>
+        <div><b>₹12 Cr</b><span>B2G revenue; win rate 15% → 25%</span></div>
+        <div><b>40%</b><span>fewer delivery delays from a dashboard I built</span></div>
+      </div>
+      <div class="why">
+        <div><b>I start from unit economics</b>This audit began with ₹ per pouch for every pack, not with the homepage design.</div>
+        <div><b>I've run the whole stack</b>Store, SKUs, pricing, creatives and ads at Gripply, with no one to hand off to.</div>
+        <div><b>I ship, then measure</b>50+ vendors and 150 to 200 dispatches a month taught me to fix a leak and track it weekly.</div>
+      </div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/preetam-priyabrat/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://preetam-priyabrat.netlify.app/" target="_blank" rel="noopener">Portfolio</a>
+        <a class="o" href="mailto:priyabratpreetam@gmail.com">priyabratpreetam@gmail.com</a>
+        <a class="o" href="tel:+918602868333">+91 86028 68333</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <h4>Sources and notes</h4>
+  Captured 9 Dec 2026. Independent work; not affiliated with or commissioned by GOAT Life. Product images and ad creatives belong to GOAT Life and appear for commentary. Redesign prices are proposals.
+  <ol>
+    <li><a href="https://goatlife.co.in/" target="_blank" rel="noopener">goatlife.co.in</a>: product data, product pages, box and subscription builders, page code</li>
+    <li>Similarweb Website Analysis, goatlife.co.in, Sep to Nov 2026</li>
+    <li><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=IN&amp;search_type=page&amp;view_all_page_id=371588026026980" target="_blank" rel="noopener">Meta Ad Library: "Gooat" page, India, active ads</a></li>
+    <li>Blinkit, Zepto, BigBasket and Flipkart search results for "goat life", 9 Dec 2026</li>
+    <li><a href="https://price-history.in/product/goat-life-overnight-oats-20g-protein-jkmHctce" target="_blank" rel="noopener">price-history.in</a>: Amazon.in GOAT Life listings, averages to May 2026</li>
+    <li><a href="https://www.instagram.com/goatlife.co/" target="_blank" rel="noopener">Instagram @goatlife.co</a></li>
+    <li><a href="https://pulse.d2cinsider.com/?p=33188" target="_blank" rel="noopener">D2C Insider Pulse</a>: ~₹65L monthly revenue, ~70% D2C (Jan 2026)</li>
+    <li><a href="https://www.clickpost.ai/blog/repeat-purchase-rate-india" target="_blank" rel="noopener">ClickPost</a>: India D2C repeat-rate benchmarks, 2026</li>
+    <li><a href="https://ecorpit.com/retail-digital-transformation-d2c-quick-commerce-india-2026/" target="_blank" rel="noopener">Quick commerce take rates, 2026</a></li>
+    <li>Amazon.in listings sold by GoOAT, Dec 2026</li>
+    <li>Cart drawer and GoKwik checkout walked on goatlife.co.in, Dec 2026 (no order placed); Shop page and cart screenshots</li>
+    <li><a href="https://baymard.com/blog/price-per-unit" target="_blank" rel="noopener">Baymard</a>: 86% of sites don't show price per unit; <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">70% average cart abandonment</a></li>
+    <li><a href="https://www.outlookbusiness.com/corporate/d2c-brands-lean-on-whatsapp-to-find-new-customers" target="_blank" rel="noopener">Outlook Business</a>: WhatsApp automated journeys 11.1% CTR vs 2.6% broadcasts</li>
+    <li><a href="https://www.library.hbs.edu/working-knowledge/how-to-use-free-shipping-as-a-competitive-weapon" target="_blank" rel="noopener">HBS Working Knowledge</a>: shoppers spent 9.4% more with a free-shipping minimum</li>
+    <li><a href="https://www.zipchat.ai/blog/enhance-the-post-purchase-experience" target="_blank" rel="noopener">ReConvert data via Zipchat</a>: one-click post-purchase offers convert at 4.7%</li>
+    <li><a href="https://www.shopify.com/blog/referral-marketing-statistics" target="_blank" rel="noopener">Shopify</a>: referral marketing converts at 2.5% to 3.5%</li>
+    <li>Hive School PGP notes: D2C as a retention engine; Advantage+ existing-customer cap removed</li>
+  </ol>
+</div></footer>
+
+<div id="lb"><img alt=""><p></p></div>
+
+<script>
+const FLAV=[
+ ['Mocha Marvel','mocha-marvel','20g',120,100,{bl:119,ze:119,bb:119,im:[118,'2-pack · sold out'],fk:[105,'5-pack'],am:[119,'5 + glass jar']}],
+ ['Mango Madness','mango-madness','20g',120,100,{bl:119,ze:119,bb:119,im:[118,'2-pack · sold out'],fk:[139,'single'],am:[96,'~ 5-pack']}],
+ ['Almond Kulfi','almond-kulfi','20g',120,100,{bl:109,ze:109,bb:119,fk:[125,'5-pack'],am:[129,'5 + glass jar']}],
+ ['Choco-Nut Crunch','choconut-crunch','20g',120,100,{bl:[119,'Bengaluru only'],ze:119,bb:119,im:[118,'2-pack · sold out'],fk:[89,'5-pack'],am:[120,'10-pack']}],
+ ['Tiramisu','tiramisu','20g',130,103,{bl:139,fk:[145,'5-pack'],am:[108,'10 with Brownie']}],
+ ['Cookies & Cream','cookies-cream','20g',130,103,{bl:149,fk:[142,'single'],am:[90,'6 with Mocha + jar']}],
+ ['Brownie Fudge','brownie','20g',130,103,{bl:[139,'Bengaluru only'],ze:139,fk:[120,'5-pack'],am:[108,'10 with Tiramisu']}],
+ ['Chocolate Pie','pie','15g',100,87,{ze:78}],
+ ['Choco Hazelnut','choco-hazelnut','10g',75,65,{bl:69,ze:69,bb:69,im:[68.5,'2-pack · sold out'],fk:[62,'5-pack'],am:[69,'single']}]
+];
+const imgFor=k=>k==='brownie'?'assets/img/brownie-fudge.jpg':k==='pie'?'assets/ads/ad10.jpg':'assets/cut/'+k+'.webp';
+const ADS=[
+ [1,'1036766622266859','22 Jul','Image','Craving dessert? Brownie Fudge','Brownie Fudge','Craving','Copy shows a literal "\\n"','Brownie Fudge page',0],
+ [2,'1457128543237491','19 Nov','Image','500 boxes sold in 1 day: new 10g range','10g range','10g launch','','Variety Box page',0],
+ [3,'2396772154416483','1 Dec','Image','"3000 boxes sold in just 10 day!"','Choco Hazelnut 10g','10g launch','Typo: "10 DAY"','Variety Box page',0],
+ [4,'28240443865631514','2 Dec','Video','Fast mornings don\'t mean skipping breakfast','Whole range','Fast mornings','','Shop collection',0],
+ [5,'2732263990603449','4 Dec','Image','Healthy breakfast, made easy','Cookies & Cream','Craving','','Cookies & Cream page',0],
+ [6,'1881728413021474','1 Dec','Image','PB Chocolate: "3000 boxes in 10 day"','PB Chocolate 10g','10g launch','Typo: "10 DAY"','Variety Box page',0],
+ [7,'3829050093939169','27 Sep','Image','Vegetarian? Protein made easy','Tiramisu','Protein need','','Tiramisu page',0],
+ [8,'1344546910379439','9 Jul','Image','Your favourite meetha, now in oats','Almond Kulfi','Craving','','Almond Kulfi page',0],
+ [9,'1491846733055217','11 Nov','Image','Last 1000 boxes of Tiramisu oats','Tiramisu','Scarcity','','Mocha Marvel page',0],
+ [10,'1373189705876543','7 Oct','Video','Meet Chocolate Pie, 15g protein','Chocolate Pie','New flavour','','Chocolate Pie page',0],
+ [11,'1832257498037325','1 Dec','Video','Why 10g? Why not (founder)','10g range','10g launch','','Variety Box page',0],
+ [12,'1766953981755195','7 Dec','Video','Ditch the fussy breakfast (creator)','Whole range','Fast mornings','','Chocolate Pie page',0],
+ [13,'2209503633328502','2 Dec','Image','Comfort food, bare minimum effort','Tiramisu','Craving','','Tiramisu page',0],
+ [14,'1173951822000477','4 Dec','Image','Crunchy. Creamy. Ridiculously tasty.','Cookies & Cream','Craving','','Cookies & Cream page',0],
+ [15,'3067259523634359','3 Dec','Video','Imagine eating Tiramisu for breakfast','Tiramisu','Craving','','Tiramisu page',0],
+ [16,'2251324752485838','7 Dec','Image','Three iconic flavours, one Dessert Box','Dessert Box','Dessert Box','','Dessert Box page',0],
+ [17,'1706222144415822','4 Dec','Image','Same childhood flavour, proteinified','Cookies & Cream','Craving','','Cookies & Cream page',0],
+ [18,'1161930352892956','7 Dec','Image','Dessert cravings? Sorted.','Dessert Box','Dessert Box','','Dessert Box page',0],
+ [19,'1508699437860266','8 Dec','Video','Fast mornings (eashitanijhawan)','Whole range','Fast mornings','','Choco-Nut Crunch page',0],
+ [20,'1139865378852816','8 Dec','Video','Fast mornings (medhareddymula)','Whole range','Fast mornings','','Mango Madness page',0],
+ [21,'2243280316584987','8 Dec','Video','Fast mornings (gauravmanwane)','Whole range','Fast mornings','','Brownie Fudge page',0],
+ [22,'2239062296958536','8 Dec','Video','Fast mornings (manyadhawan23)','Whole range','Fast mornings','','Brownie Fudge page',0],
+ [23,'2194481971176222','8 Dec','Video','Fast mornings (Ashmita)','Whole range','Fast mornings','','Brownie Fudge page',0]
+];
+/* marquee */
+const MQ=[['mocha-marvel','Mocha Marvel'],['mango-madness','Mango Madness'],['almond-kulfi','Almond Kulfi'],['tiramisu','Tiramisu'],['cookies-cream','Cookies & Cream'],['choconut-crunch','Choco-Nut Crunch'],['choco-hazelnut','Choco Hazelnut']];
+const TAGS=['20g protein','30 sec prep','₹100 a pouch in a 15-pack','Save ₹298 on 15','No refined sugar','Chia + flax','Spoon-free'];
+const mqHTML=MQ.map((m,i)=>`<span class="mq"><img src="assets/cut/${m[0]}.webp" alt="">${m[1]}</span><span class="mq alt">${TAGS[i]}</span>`).join('');
+document.getElementById('mq').innerHTML=mqHTML+mqHTML;
+/* price table */
+(function(){
+ const ch=[['bl','Blinkit'],['ze','Zepto'],['bb','BigBasket'],['im','Instamart'],['fk','Flipkart sellers'],['am','Amazon']];
+ let h='<tr><th>Flavour</th><th class="site">Site 5-pack</th><th class="site">Site 15-pack</th>'+ch.map(c=>`<th>${c[1]}</th>`).join('')+'</tr>';
+ FLAV.forEach(([n,k,p,s5,s15,c])=>{
+  const vals=ch.map(x=>c[x[0]]).filter(Boolean).map(v=>Array.isArray(v)?v[0]:v);const best=s15<Math.min(...vals);
+  h+=`<tr><td class="fl"><div><img src="${imgFor(k)}" alt=""><span>${n}<small>${p} protein${k==='choco-hazelnut'?' · site sells it in 6 and 12-boxes':''}</small></span></div></td>`;
+  h+=`<td><span class="cell c-site">₹${s5}</span></td><td><span class="cell c-site ${best?'best':''}">₹${s15}</span></td>`;
+  ch.forEach(x=>{const v=c[x[0]];if(!v){h+='<td><span class="cell c-na">not listed</span></td>';return}
+   const val=Array.isArray(v)?v[0]:v,note=Array.isArray(v)?v[1]:'single';
+   h+=`<td><span class="cell ${/sold out/.test(note)?'c-out':val<=s5*0.9?'c-cheap':'c-neu'}">${/~/.test(note)?'~':''}₹${val}<small>${note.replace('~ ','')}</small></span></td>`});
+  h+='</tr>'});
+ document.getElementById('ptab').innerHTML=h;
+})();
+/* ladder */
+const LAD=[{l:'5-pack',s:'₹599',now:120,new:120,c:'site'},{l:'10-pack',s:'₹1,099',now:110,new:110,c:'site'},{l:'15-pack',s:'₹1,499',now:100,new:100,c:'site'},{l:'20 box',s:'now ₹2,199',now:110,new:95,c:'site'},{l:'30 box',s:'now ₹3,149',now:105,new:92,c:'site'},{l:'Plan · 30',s:'now ₹3,099',now:103,new:90,c:'plan'}];
+const lad=document.getElementById('lad'),labs=document.getElementById('labs'),MAX=128;
+LAD.forEach(s=>{const d=document.createElement('div');d.className='step '+s.c;d.innerHTML='<div class="b"><span></span></div>';lad.appendChild(d);labs.insertAdjacentHTML('beforeend',`<div>${s.l}<small>${s.s}</small></div>`)});
+function setLad(mode){[...lad.querySelectorAll('.step')].forEach((el,i)=>{const v=LAD[i][mode],b=el.querySelector('.b'),sp=b.querySelector('span');
+ if(v==null){el.classList.add('nad');b.style.height='24%';sp.textContent='not offered'}else{el.classList.remove('nad');b.style.height=((v-60)/(MAX-60)*100)+'%';sp.textContent='₹'+v}});
+ }
+document.querySelectorAll('#ladder .seg button').forEach(b=>b.addEventListener('click',()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setLad(b.dataset.l)}));
+/* ads */
+const sells=[['Dessert flavours',8],['Whole range (creators)',7],['10g range',4],['Dessert Box',2],['Almond Kulfi',1],['Chocolate Pie',1],['Plan, builder or trial pack',0]];
+const angs=[['Craving & nostalgia',7],['Fast mornings',7],['10g launch & proof',4],['Dessert Box bundle',2],['Scarcity',1],['New flavour',1],['Protein need',1]];
+const bar=(a,max)=>a.map(x=>`<div class="hbar ${x[1]===0?'z':''}"><span>${x[0]}</span><div class="t"><i data-w="${x[1]?x[1]/max*100:2}"></i></div><b>${x[1]}</b></div>`).join('');
+document.getElementById('sellBars').innerHTML=bar(sells,8);document.getElementById('angBars').innerHTML=bar(angs,7);
+const angMap={'Craving':'Craving & nostalgia','10g launch':'10g launch & proof','Dessert Box':'Dessert Box bundle'};
+const FIL=[['all','All 23'],['Craving','Craving (7)'],['Fast mornings','Fast mornings (7)'],['10g launch','10g launch (4)'],['Dessert Box','Dessert Box (2)'],['Scarcity','Scarcity (1)'],['New flavour','New flavour (1)'],['Protein need','Protein need (1)'],['iss','Typos (3)']];
+document.getElementById('filters').innerHTML=FIL.map((f,i)=>`<button data-f="${f[0]}" class="${f[0]==='iss'?'iss':''}" aria-pressed="${i===0}">${f[1]}</button>`).join('');
+const row=document.getElementById('adrow');
+function renderAds(f){row.innerHTML=ADS.filter(a=>f==='all'||(f==='iss'?a[7]:a[6]===f)).map((a,i)=>`<a class="adc" style="animation-delay:${i*.04}s" href="https://www.facebook.com/ads/library/?id=${a[1]}" target="_blank" rel="noopener"><div class="adimg"><img src="assets/ads/ad${String(a[0]).padStart(2,'0')}.jpg" alt="GOAT Life ad #${a[0]}" loading="lazy"><span class="ty ${a[3]==='Video'?'v':''}">${a[3]}</span><span class="rk">#${a[0]}</span>${a[7]?`<span class="is">⚠ ${a[7]}</span>`:''}</div><div class="adb"><h4>${a[4]}</h4><div class="tg"><span class="pr">${a[5]}</span><span class="an">${angMap[a[6]]||a[6]}</span></div><div class="ln ${a[9]?'bad':''}">→ ${a[8]}</div><small>Since ${a[2]} 2026 · ID ${a[1]}</small></div></a>`).join('');row.scrollLeft=0}
+renderAds('all');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAds(b.dataset.f)});
+document.querySelector('.arr.l').onclick=()=>row.scrollBy({left:-500,behavior:'smooth'});
+document.querySelector('.arr.r').onclick=()=>row.scrollBy({left:500,behavior:'smooth'});
+/* landing bars */
+const LANDS=[['Brownie Fudge',4],['Variety Box',4],['Tiramisu',3],['Cookies & Cream',3],['Chocolate Pie',2],['Dessert Box',2],['Kulfi, Mocha, Choconut, Mango',4],['Shop collection',1],['Homepage, builder or plan',0]];
+document.getElementById('landBars').innerHTML=bar(LANDS,4);
+/* SKU range: [key,img,contain,name,size,price,sub,where,chipClass,chip] */
+const SK={
+'Core 20g (4)':[
+ ['mocha','assets/cut/mocha-marvel.webp',1,'Mocha Marvel','75 g · 20g','₹100 to ₹120','a pouch · Site, Blinkit, Zepto, BigBasket, Instamart, Flipkart, Amazon','Site: 5 · 10 · 15 at ₹599 · ₹1,099 · ₹1,499','r','15-pack badge says 28% off; the ₹298 saving goes unsaid'],
+ ['mango','assets/cut/mango-madness.webp',1,'Mango Madness','75 g · 20g','₹96 to ₹139','a pouch · Site, Blinkit, Zepto, BigBasket, Instamart, Flipkart, Amazon','Site: ₹599 · ₹1,099 · ₹1,499; MRP ₹700','p','MRP ₹700 vs ₹695 for the other core flavours'],
+ ['kulfi','assets/cut/almond-kulfi.webp',1,'Almond Kulfi','75 g · 20g','₹100 to ₹139','a pouch · Site, Blinkit, Zepto, BigBasket, Flipkart, Amazon','Site: ₹599 · ₹1,099 · ₹1,499','g','In the builder and the plan; a good plan default'],
+ ['choconut','assets/cut/choconut-crunch.webp',1,'Choco-Nut Crunch','75 g · 20g','₹89 to ₹120','a pouch · Site, Blinkit (Bengaluru), Zepto, BigBasket, Instamart, Flipkart, Amazon','Site: ₹599 · ₹1,099 · ₹1,499','g','In the builder and the plan; ₹100 a pouch in a 15-pack']],
+'Dessert 20g (3)':[
+ ['tira','assets/cut/tiramisu.webp',1,'Tiramisu','75 g · 20g','₹103 to ₹149','a pouch · Site, Blinkit, Flipkart, Amazon','Site: 5 · 10 · 15 at ₹649 · ₹1,149 · ₹1,549','r','3 ads, yet missing from the box builder'],
+ ['cc','assets/cut/cookies-cream.webp',1,'Cookies & Cream','75 g · 20g','₹90 to ₹149','a pouch · Site, Blinkit, Flipkart, Amazon','Site: ₹649 · ₹1,149 · ₹1,549','r','15-pack badge says 30% off; real saving vs 5-packs is ₹398'],
+ ['brownie','assets/sku/brownie.jpg',0,'Brownie Fudge','75 g · 20g','₹103 to ₹139','a pouch · Site, Blinkit (Bengaluru), Zepto, Flipkart, Amazon','Site: ₹649 · ₹1,149 · ₹1,549; MRP ₹695','r','#1 ad and 4 ads in all, yet not in the builder or plans']],
+'15g & 10g (4)':[
+ ['pie','assets/sku/chocolate-pie.jpg',0,'Chocolate Pie','75 g · 15g','₹78 to ₹100','a pouch · Site, Zepto','Site: 5 · 10 · 15 at ₹499 · ₹949 · ₹1,299','p','15g protein; ₹87 a pouch in a 15-pack, not in the plan yet'],
+ ['variety','assets/sku/variety-box.jpg',0,'Variety Box: Hazelnut, Filter Coffee, PB Chocolate','6 / 9 / 12 × 60 g · 10g','₹63 to ₹78','a pouch · site only, as a box','4 ads link here','g','Lead page for the 10g launch: 6 / 9 / 12 at ₹469 / ₹649 / ₹759'],
+ ['haz','assets/sku/choco-hazelnut.jpg',0,'Choco Hazelnut','60 g · 10g','₹62 to ₹69','a pouch · Blinkit, Zepto, BigBasket, Instamart, Flipkart, Amazon','In the site\'s plan at ₹103','r','Sold singly on every app, never singly on the site'],
+ ['straw','',0,'Strawberry Swirl','60 g · 10g','₹64 to ₹69','a pouch · Zepto, BigBasket, Amazon','Free gift on site PDPs','p','Not for sale on the site at all']],
+'Boxes & plans (7)':[
+ ['as5','assets/sku/assorted-5.jpg',0,'Assorted High Protein Box','5 pouches','₹100','a pouch · ₹499','₹499 trial box','g','The best trial pack; make it a homepage door'],
+ ['best','assets/sku/bestseller-box.jpg',0,'The BestSeller Box','4 / 12 / 24 / 30','₹103 to ₹125','a pouch · ₹499 to ₹3,099','4 sizes, no per-pouch price shown','r','The 30-box costs exactly the subscription price'],
+ ['dess','assets/sku/dessert-box.jpg',0,'The Dessert Box','6 / 12 / 24 / 30','₹105 to ₹133','a pouch · ₹799 to ₹3,149','4 sizes, desserts only','g','The only bundle any ad sells (#16, #18)'],
+ ['shark','assets/sku/sharks-box.jpg',0,'Sharks Assorted Box','7 + sipper','₹869','41% off ₹1,489','Shark Tank tie-in','p','Pouch price is unclear once the sipper is counted'],
+ ['as14','assets/sku/assorted-14-jar.jpg',0,'Assorted Protein Box','14 + glass jar','₹1,799','30% off ₹2,578','Best Seller tag','p','The jar makes it giftable; no ad sells it'],
+ ['bld','assets/cut/mango-madness.webp',1,'Build your own box','20 / 30 pouches','₹105 to ₹110','a pouch · ₹2,199 / ₹3,149','No dessert flavours','r','Home promises 10% and 15%; builder gives 8% and 12%'],
+ ['sub','assets/cut/almond-kulfi.webp',1,'Subscription','30 a month','₹103','a pouch · ₹3,099','7 flavours; no Brownie or Chocolate Pie','r','No saving over buying the same 30 once']],
+'Merch & add-ons (4)':[
+ ['jar','assets/sku/jar.jpg',0,'Glass jar with spoon','1 jar','₹499','20% off ₹599','In Shop','r','On Amazon it comes with every 5-pack; on the site it costs ₹499 extra'],
+ ['sip','assets/sku/sipper.jpg',0,'Go Sipper','1 shaker','₹299','40% off ₹499','Hidden from Shop','g','Hidden SKU; the obvious cart add-on'],
+ ['tb','assets/sku/tee-black.jpg',0,'"Hot people eat breakfast" tee','S to XL','₹1,199','heavyweight cotton','In Shop','p','Similarweb files the site under Fashion & Apparel'],
+ ['tw','assets/sku/tee-white.jpg',0,'"A lot can happen overnight" tee','S to XL','₹1,199','heavyweight cotton','In Shop','p','A 12th-renewal plan reward and a cart add-on']]
+};
+const rt=document.getElementById('rtabs'),sk=document.getElementById('skus');
+rt.innerHTML=Object.keys(SK).map((k,i)=>`<button aria-pressed="${i===0}">${k}</button>`).join('');
+function rSku(k){sk.innerHTML=SK[k].map((x,i)=>`<div class="sku" style="animation-delay:${i*.05}s"><div class="im ${x[1]?'':'ph'}">${x[1]?`<img class="${x[2]?'ct':''}" src="${x[1]}" alt="${x[3]}" loading="lazy">`:'10g<br>Strawberry<br>Swirl'}</div><div><h4>${x[3]} <small>${x[4]}</small></h4><div class="pr">${x[5]}<small>${x[6]}</small></div><div class="wh">${x[7]}</div><span class="ch ${x[8]}">${x[9]}</span></div></div>`).join('')}
+rSku(Object.keys(SK)[0]);
+rt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rSku(b.textContent)});
+/* shop card mock */
+document.querySelectorAll('.scm').forEach(c=>{const P=JSON.parse(c.dataset.p),btns=c.querySelectorAll('.pk button'),base=P[0][1]/P[0][0];
+ const upd=i=>{btns.forEach((b,j)=>b.classList.toggle('sel',j==i));const n=P[i][0],pr=P[i][1],save=Math.round(base*n-pr);
+  c.querySelector('.pp').innerHTML='₹'+pr.toLocaleString('en-IN')+'<small>₹'+Math.round(pr/n)+' a pouch</small>';
+  const sv=c.querySelector('.svb');sv.classList.toggle('up',save<=0);
+  sv.innerHTML=save>0?'You save <b>₹'+save+'</b> vs buying '+(n/5)+' packs of 5':'5 more pouches cost ₹'+(P[1][1]-P[0][1])+' and save ₹'+Math.round(base*P[1][0]-P[1][1])};
+ btns.forEach((b,i)=>b.addEventListener('click',()=>upd(i)));upd(+c.dataset.def)});
+/* audit toggles */
+document.querySelectorAll('.view').forEach(v=>{const btns=v.querySelectorAll('.seg button'),panes=v.querySelectorAll('.pane');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));panes.forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p))}))});
+/* reveal, counters, bars */
+function countUp(c){if(c.dataset.done)return;c.dataset.done=1;const t=+c.dataset.count,st=performance.now();const tick=n=>{const p=Math.min((n-st)/1300,1);c.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+ el.querySelectorAll('.hbar .t i').forEach(i=>i.style.width=i.dataset.w+'%');
+ if(el.dataset.count)countUp(el);el.querySelectorAll('[data-count]').forEach(countUp);
+ if(el.id==='ladder')setLad(el.querySelector('.seg button[aria-pressed=true]').dataset.l);
+ io.unobserve(el)}),{threshold:.12});
+document.querySelectorAll('.rv,.dcard,.card').forEach(el=>io.observe(el));
+/* lightbox */
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const f=e.target.closest('.pf,.shot,.frame');if(!f)return;lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('p').textContent=f.dataset.cap||'';lb.classList.add('on')});
+lb.addEventListener('click',()=>lb.classList.remove('on'));document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+/* progress + nav */
+const prog=document.getElementById('prog'),links=[...document.querySelectorAll('#nl a')];
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+</script>
+</body>
+</html>
